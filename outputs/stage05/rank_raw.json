@@ -1,0 +1,106 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "user_id": 12356,
+    "top_n": 10,
+    "candidate_size": 94,
+    "recall_source": "六路融合召回集（uservec/itemcf/sim/usercf/trend/hot，final_k=100）",
+    "rank_model": "LightGBM 三种子集成（14 维特征，留出 AUC 0.749）",
+    "diversify": false,
+    "algorithm": "精排原始顺序（未打散）",
+    "params": {},
+    "items": [
+      {
+        "rank": 1,
+        "item_id": "22113",
+        "name_cn": "灰色心形热水袋",
+        "category": "生活用品",
+        "score": 0.328398
+      },
+      {
+        "rank": 2,
+        "item_id": "22725",
+        "name_cn": "电木巧克力色闹钟",
+        "category": "生活用品",
+        "score": 0.250115
+      },
+      {
+        "rank": 3,
+        "item_id": "22635",
+        "name_cn": "儿童洋娃娃女孩早餐套装",
+        "category": "厨房用品",
+        "score": 0.224767
+      },
+      {
+        "rank": 4,
+        "item_id": "22750",
+        "name_cn": "圣诞格子布心形",
+        "category": "装饰品",
+        "score": 0.198327
+      },
+      {
+        "rank": 5,
+        "item_id": "22634",
+        "name_cn": "儿童太空男孩早餐套装",
+        "category": "厨房用品",
+        "score": 0.193582
+      },
+      {
+        "rank": 6,
+        "item_id": "84032A",
+        "name_cn": "查理和萝拉粉色热水袋",
+        "category": "生活用品",
+        "score": 0.187686
+      },
+      {
+        "rank": 7,
+        "item_id": "85123A",
+        "name_cn": "白色悬挂心形茶烛台",
+        "category": "家居装饰",
+        "score": 0.187594
+      },
+      {
+        "rank": 8,
+        "item_id": "21181",
+        "name_cn": "请一次一人金属标志",
+        "category": "家居装饰",
+        "score": 0.166516
+      },
+      {
+        "rank": 9,
+        "item_id": "22423",
+        "name_cn": "摄政风格三层蛋糕架",
+        "category": "厨房用品",
+        "score": 0.152608
+      },
+      {
+        "rank": 10,
+        "item_id": "22557",
+        "name_cn": "复古佩斯利创可贴铁盒",
+        "category": "生活用品",
+        "score": 0.152402
+      }
+    ],
+    "stats": {
+      "category_seq": [
+        "生活用品",
+        "生活用品",
+        "厨房用品",
+        "装饰品",
+        "厨房用品",
+        "生活用品",
+        "家居装饰",
+        "家居装饰",
+        "厨房用品",
+        "生活用品"
+      ],
+      "max_consecutive_same": 2,
+      "category_count": 4,
+      "avg_score": 0.2042,
+      "score_sum": 2.041995
+    }
+  },
+  "request_id": "feee1a4dd8434c66",
+  "server_time": "2026-09-22T17:03:48+08:00"
+}

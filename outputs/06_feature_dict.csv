@@ -1,0 +1,34 @@
+﻿特征名,类别,含义,生成逻辑
+u_order_cnt,用户,观察期下单数,观察期内该用户去重发票数 InvoiceNo.nunique
+u_item_cnt,用户,观察期购买商品种类数,观察期内该用户去重商品数 StockCode.nunique
+u_active_days,用户,观察期活跃天数,观察期内有购买行为的自然日数
+u_active_months,用户,观察期活跃月份数,观察期内有购买行为的自然月数
+u_total_spend,用户,观察期消费总额,sum(Quantity*UnitPrice)
+u_avg_order_value,用户,客单价,u_total_spend / u_order_cnt
+u_avg_basket_lines,用户,平均每单商品行数,按发票分组行数的均值，衡量单次采购宽度
+u_recency_days,用户,最近购买距标签期天数,标签期首日 - 观察期内最后购买日，越小越活跃
+u_tenure_days,用户,首次购买距标签期天数,标签期首日 - 观察期内首次购买日，即用户历史时长
+u_category_cnt,用户,购买过的品类数,观察期内该用户去重 Product_Category 数，品类广度
+u_country_freq,用户,国家频率编码,用户所在国家订单量占观察期总订单比例（文本→数值）
+u_is_uk,用户,是否英国,国家=United Kingdom 时取 1，否则 0（01 编码）
+i_seen_in_O,商品,商品观察期是否出现过,商品在观察期有成交记录取 1，新品/未出现取 0
+i_buyer_cnt,商品,观察期购买用户数,观察期内购买该商品的去重用户数
+i_order_cnt,商品,观察期被购买订单数,观察期内包含该商品的去重发票数
+i_total_qty,商品,观察期总销量,sum(Quantity)
+i_total_revenue,商品,观察期总销售额,sum(Quantity*UnitPrice)
+i_price_mean,商品,平均成交单价,mean(UnitPrice)，取成交均价抵抗单次异常定价
+i_repurchase_rate,商品,复购用户占比,观察期内购买该商品≥2单的用户数 / 总购买用户数
+i_first_sale_gap,商品,首次销售距标签期天数,标签期首日 - 观察期内首次成交日；未出现记 -1
+i_category_code,商品,品类编码,商品主表 Product_Category 按类别名排序后编号（文本→数值）
+i_price_band,商品,价格带编码,观察期成交均价按五分位分箱 0~4；未出现记 -1
+s_u_spend_pct,统计,用户消费额百分位,u_total_spend 在全体观察期用户中的 rank(pct)，0~1
+s_u_freq_pct,统计,用户下单频次百分位,u_order_cnt 的 rank(pct)，0~1
+s_i_heat_pct,统计,商品热度百分位,i_total_qty 在观察期商品中的 rank(pct)；未出现记 0
+s_i_price_pct,统计,商品价格百分位,i_price_mean 的 rank(pct)；未出现记 0
+x_u_cat_orders,交互,用户同品类历史订单数,观察期内该用户购买「候选商品所属品类」的去重订单数
+x_u_cat_ratio,交互,同品类订单占比,x_u_cat_orders / u_order_cnt，品类偏好强度
+x_u_cat_items,交互,用户同品类历史商品数,观察期内该用户买过的该品类去重商品数
+x_u_priceband_affinity,交互,用户同价格带订单占比,观察期内该用户购买「候选商品同价格带」商品的订单占比
+t_u_weekend_ratio,时间,周末订单占比,观察期该用户周六/周日订单数 / 总订单数
+t_u_workhour_ratio,时间,工作时段订单占比,下单时间在 8:00~17:59 的订单占比（B2B 客群特征）
+t_u_recent3_ratio,时间,近3个月订单占比,2010-07~09 订单数 / 观察期总订单数，活跃趋势

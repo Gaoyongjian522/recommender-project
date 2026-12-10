@@ -1,0 +1,36 @@
+{
+  "data": {
+    "raw_rows": 332848,
+    "non_product_rows": 1075,
+    "obs_rows": 282360,
+    "lab_rows": 49413,
+    "obs_range": [
+      "2009-12-01",
+      "2010-09-30"
+    ],
+    "lab_range": [
+      "2010-10-01",
+      "2010-10-31"
+    ],
+    "n_users_obs": 3548,
+    "n_items_universe": 3944
+  },
+  "sample": {
+    "lab_pairs_total": 45435,
+    "n_pos": 23250,
+    "n_neg": 116250,
+    "neg_ratio": 5,
+    "pos_rate": 0.1667,
+    "pos_unique_users": 1055,
+    "excluded_newuser_pos": 10549
+  },
+  "wide": {
+    "rows": 139500,
+    "cols": 36,
+    "n_features": 33,
+    "all_numeric": true,
+    "nan_total": 0,
+    "csv_path": "D:\\PythonProjects\\recommender_project\\date\\processed\\features_wide_06.csv"
+  },
+  "label_mean_by_zero": 0.16666666666666666
+}

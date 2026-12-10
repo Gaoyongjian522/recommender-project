@@ -1,0 +1,6 @@
+# 完整依赖：若要重跑数据清洗 / Item2Vec 训练 / 报告生成，请额外安装以下库
+gensim>=4.3
+matplotlib>=3.7
+lightgbm>=4.0
+python-docx>=1.1
+xgboost>=1.7

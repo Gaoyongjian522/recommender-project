@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Top10热销商品分析报告</title>
+<style>
+body {padding:20px; font-family:Microsoft YaHei, SimHei, sans-serif;}
+h2 {color:#1a1a1a;}
+h3 {color:#2E86AB; margin-top:25px;}
+p {line-height:1.9; color:#333;}
+.table-style {border-collapse:collapse; width:100%; margin:15px 0;}
+.table-style th, .table-style td {border:1px solid #888; padding:8px; text-align:center;}
+.table-style th {background:#2E86AB; color:#fff;}
+img {width:100%; max-width:1200px; display:block; margin:10px 0;}
+</style>
+</head>
+<body>
+    <h2>Top10 热销商品订单数量分析报告</h2>
+    <img src="top10_curve.png" />
+    
+<h3>一、Top10热销商品分析</h3>
+<p>对清洗后的有效交易数据（剔除退货取消订单、负数量记录），按商品统计独立下单订单数量，取订单数量排名前10的商品绘制折线图。</p>
+<p>① 排名第一的热销商品为【<strong>白色悬挂心形茶烛台</strong>】，独立下单订单数量为 <strong>1,971</strong> 单，占Top10总订单量的 <strong>14.55%</strong>，是店铺的绝对爆款。</p>
+<p>② 从折线走势看，商品订单数量在第一名之后出现明显断崖式下滑，随后缓慢递减。第二名至第十名的订单量呈典型长尾分布，Top10全部商品合计占 <strong>100.0%</strong>。</p>
+<p>③ 时间维度特征：原始数据集<strong>周六不存在任何交易订单</strong>，该店铺客户以B端批发商为主，周末不采购，采购行为集中在工作日。</p>
+<p>④ 从品类看，Top10集中在家居装饰、购物袋、厨房用品、派对用品等类别，符合该电商店铺以家居生活杂货为主的经营定位。</p>
+<p>⑤ <strong>业务启示：</strong>白色悬挂爱心烛台拥有最多独立下单用户，是店铺引流核心商品，应重点保障头部爆款商品的库存与补货；对于长尾商品，可借助推荐系统在详情页、购物车页面做关联推荐，提升冷门商品的曝光与转化，挖掘潜在销量。营销投放仅需安排在工作日，周六无需投放广告。</p>
+
+    <h3>二、Top10商品数据明细表</h3>
+    <table border="1" class="dataframe table-style">
+  <thead>
+    <tr style="text-align: right;">
+      <th>排名</th>
+      <th>商品编码</th>
+      <th>商品名称</th>
+      <th>订单数量</th>
+      <th>占比(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>85123A</td>
+      <td>白色悬挂心形茶烛台</td>
+      <td>1971</td>
+      <td>14.55</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>22423</td>
+      <td>摄政风格三层蛋糕架</td>
+      <td>1703</td>
+      <td>12.57</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>85099B</td>
+      <td>红色复古斑点大号袋</td>
+      <td>1600</td>
+      <td>11.81</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>47566</td>
+      <td>派对彩旗</td>
+      <td>1379</td>
+      <td>10.18</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>84879</td>
+      <td>彩色小鸟装饰品</td>
+      <td>1375</td>
+      <td>10.15</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>20725</td>
+      <td>红色波点午餐袋</td>
+      <td>1288</td>
+      <td>9.51</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>22720</td>
+      <td>3件装蛋糕罐食品储藏室设计</td>
+      <td>1146</td>
+      <td>8.46</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>20727</td>
+      <td>黑色骷髅午餐袋</td>
+      <td>1052</td>
+      <td>7.77</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>21212</td>
+      <td>72个波点蛋糕纸杯套装</td>
+      <td>1029</td>
+      <td>7.60</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>23298</td>
+      <td>波点彩旗</td>
+      <td>1003</td>
+      <td>7.40</td>
+    </tr>
+  </tbody>
+</table>
+</body>
+</html>

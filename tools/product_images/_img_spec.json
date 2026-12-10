@@ -1,0 +1,884 @@
+[
+ {
+  "id": "p_tealight_01",
+  "file": "p_tealight_01.png",
+  "bucket": "茶烛台",
+  "desc": "white heart-shaped ceramic tealight candle holder",
+  "prompt": "white heart-shaped ceramic tealight candle holder, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tealight_02",
+  "file": "p_tealight_02.png",
+  "bucket": "茶烛台",
+  "desc": "pink hanging heart ceramic tealight candle holder",
+  "prompt": "pink hanging heart ceramic tealight candle holder, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_candle_01",
+  "file": "p_candle_01.png",
+  "bucket": "蜡烛",
+  "desc": "vintage floral printed scented pillar candle",
+  "prompt": "vintage floral printed scented pillar candle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_candle_02",
+  "file": "p_candle_02.png",
+  "bucket": "蜡烛",
+  "desc": "chocolate brown triple wick scented pillar candle",
+  "prompt": "chocolate brown triple wick scented pillar candle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_candle_03",
+  "file": "p_candle_03.png",
+  "bucket": "蜡烛",
+  "desc": "cream and green layered scented pillar candle",
+  "prompt": "cream and green layered scented pillar candle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_hotwaterbag_01",
+  "file": "p_hotwaterbag_01.png",
+  "bucket": "热水袋",
+  "desc": "grey heart knitted cover rubber hot water bottle",
+  "prompt": "grey heart knitted cover rubber hot water bottle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_hotwaterbag_02",
+  "file": "p_hotwaterbag_02.png",
+  "bucket": "热水袋",
+  "desc": "red and white striped rubber hot water bottle",
+  "prompt": "red and white striped rubber hot water bottle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_hotwaterbag_03",
+  "file": "p_hotwaterbag_03.png",
+  "bucket": "热水袋",
+  "desc": "flag pattern knitted cover rubber hot water bottle",
+  "prompt": "flag pattern knitted cover rubber hot water bottle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_mug_01",
+  "file": "p_mug_01.png",
+  "bucket": "马克杯",
+  "desc": "polka dot red ceramic coffee mug",
+  "prompt": "polka dot red ceramic coffee mug, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_mug_02",
+  "file": "p_mug_02.png",
+  "bucket": "马克杯",
+  "desc": "pastel pink ceramic coffee mug",
+  "prompt": "pastel pink ceramic coffee mug, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_mug_03",
+  "file": "p_mug_03.png",
+  "bucket": "马克杯",
+  "desc": "cartoon space boy printed ceramic coffee mug",
+  "prompt": "cartoon space boy printed ceramic coffee mug, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_teaset_01",
+  "file": "p_teaset_01.png",
+  "bucket": "杯碟套装",
+  "desc": "cherry blossom pink porcelain teacup and saucer set",
+  "prompt": "cherry blossom pink porcelain teacup and saucer set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_eggcup_01",
+  "file": "p_eggcup_01.png",
+  "bucket": "蛋杯",
+  "desc": "white porcelain soldier design ceramic egg cup",
+  "prompt": "white porcelain soldier design ceramic egg cup, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_glassware_01",
+  "file": "p_glassware_01.png",
+  "bucket": "酒杯",
+  "desc": "antique silver etched small crystal aperitif glass",
+  "prompt": "antique silver etched small crystal aperitif glass, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbag_01",
+  "file": "p_lunchbag_01.png",
+  "bucket": "午餐袋",
+  "desc": "space boy printed insulated fabric lunch bag",
+  "prompt": "space boy printed insulated fabric lunch bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbag_02",
+  "file": "p_lunchbag_02.png",
+  "bucket": "午餐袋",
+  "desc": "red polka dot insulated fabric lunch bag",
+  "prompt": "red polka dot insulated fabric lunch bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbag_03",
+  "file": "p_lunchbag_03.png",
+  "bucket": "午餐袋",
+  "desc": "woodland animal printed insulated fabric lunch bag",
+  "prompt": "woodland animal printed insulated fabric lunch bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbag_04",
+  "file": "p_lunchbag_04.png",
+  "bucket": "午餐袋",
+  "desc": "vintage floral printed insulated fabric lunch bag",
+  "prompt": "vintage floral printed insulated fabric lunch bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbox_01",
+  "file": "p_lunchbox_01.png",
+  "bucket": "午餐盒",
+  "desc": "space boy design metal lunch box with lid",
+  "prompt": "space boy design metal lunch box with lid, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lunchbox_02",
+  "file": "p_lunchbox_02.png",
+  "bucket": "午餐盒",
+  "desc": "dinosaur printed metal lunch box with lid",
+  "prompt": "dinosaur printed metal lunch box with lid, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_handbag_01",
+  "file": "p_handbag_01.png",
+  "bucket": "夏洛特包",
+  "desc": "strawberry floral printed small vintage handbag",
+  "prompt": "strawberry floral printed small vintage handbag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_handbag_02",
+  "file": "p_handbag_02.png",
+  "bucket": "夏洛特包",
+  "desc": "woodland printed small vintage handbag",
+  "prompt": "woodland printed small vintage handbag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_handbag_03",
+  "file": "p_handbag_03.png",
+  "bucket": "夏洛特包",
+  "desc": "retro alphabet printed small vintage handbag",
+  "prompt": "retro alphabet printed small vintage handbag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_totebag_01",
+  "file": "p_totebag_01.png",
+  "bucket": "购物袋",
+  "desc": "red polka dot printed cotton canvas shopping tote bag",
+  "prompt": "red polka dot printed cotton canvas shopping tote bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_totebag_02",
+  "file": "p_totebag_02.png",
+  "bucket": "购物袋",
+  "desc": "floral vintage printed cotton canvas shopping tote bag",
+  "prompt": "floral vintage printed cotton canvas shopping tote bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_totebag_03",
+  "file": "p_totebag_03.png",
+  "bucket": "购物袋",
+  "desc": "natural unbleached plain cotton canvas shopping tote bag",
+  "prompt": "natural unbleached plain cotton canvas shopping tote bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_totebag_04",
+  "file": "p_totebag_04.png",
+  "bucket": "购物袋",
+  "desc": "cartoon character printed cotton canvas shopping tote bag",
+  "prompt": "cartoon character printed cotton canvas shopping tote bag, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_basket_01",
+  "file": "p_basket_01.png",
+  "bucket": "收纳袋",
+  "desc": "red polka dot fabric storage basket",
+  "prompt": "red polka dot fabric storage basket, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_basket_02",
+  "file": "p_basket_02.png",
+  "bucket": "收纳袋",
+  "desc": "natural woven willow storage basket",
+  "prompt": "natural woven willow storage basket, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_basket_03",
+  "file": "p_basket_03.png",
+  "bucket": "收纳袋",
+  "desc": "foldable grey canvas storage basket",
+  "prompt": "foldable grey canvas storage basket, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_purse_01",
+  "file": "p_purse_01.png",
+  "bucket": "钱包",
+  "desc": "blossom print pink small floral fabric purse wallet",
+  "prompt": "blossom print pink small floral fabric purse wallet, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_ribbon_01",
+  "file": "p_ribbon_01.png",
+  "bucket": "丝带",
+  "desc": "bright blue satin rolled decorative ribbon spool",
+  "prompt": "bright blue satin rolled decorative ribbon spool, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_ribbon_02",
+  "file": "p_ribbon_02.png",
+  "bucket": "丝带",
+  "desc": "romantic pink lace rolled decorative ribbon spool",
+  "prompt": "romantic pink lace rolled decorative ribbon spool, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wrapping_01",
+  "file": "p_wrapping_01.png",
+  "bucket": "包装纸",
+  "desc": "red polka dot roll of patterned gift wrapping paper",
+  "prompt": "red polka dot roll of patterned gift wrapping paper, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_greetingcard_01",
+  "file": "p_greetingcard_01.png",
+  "bucket": "贺卡",
+  "desc": "christmas robin motif set of printed greeting cards",
+  "prompt": "christmas robin motif set of printed greeting cards, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_greetingcard_02",
+  "file": "p_greetingcard_02.png",
+  "bucket": "贺卡",
+  "desc": "birthday cake motif set of printed greeting cards",
+  "prompt": "birthday cake motif set of printed greeting cards, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bunting_01",
+  "file": "p_bunting_01.png",
+  "bucket": "纸链彩旗",
+  "desc": "pastel pink party paper bunting garland",
+  "prompt": "pastel pink party paper bunting garland, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bunting_02",
+  "file": "p_bunting_02.png",
+  "bucket": "纸链彩旗",
+  "desc": "retro polka dot paper bunting garland",
+  "prompt": "retro polka dot paper bunting garland, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wreath_01",
+  "file": "p_wreath_01.png",
+  "bucket": "花环",
+  "desc": "dried ivy with chicks decorative wreath",
+  "prompt": "dried ivy with chicks decorative wreath, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wreath_02",
+  "file": "p_wreath_02.png",
+  "bucket": "花环",
+  "desc": "painted zinc heart decorative wreath",
+  "prompt": "painted zinc heart decorative wreath, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_napkin_01",
+  "file": "p_napkin_01.png",
+  "bucket": "纸巾餐巾",
+  "desc": "vintage christmas print pack of printed paper napkins",
+  "prompt": "vintage christmas print pack of printed paper napkins, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_napkin_02",
+  "file": "p_napkin_02.png",
+  "bucket": "纸巾餐巾",
+  "desc": "red apple print pack of printed paper napkins",
+  "prompt": "red apple print pack of printed paper napkins, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_doormat_01",
+  "file": "p_doormat_01.png",
+  "bucket": "门垫地垫",
+  "desc": "english rose print printed coir doormat",
+  "prompt": "english rose print printed coir doormat, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_doormat_02",
+  "file": "p_doormat_02.png",
+  "bucket": "门垫地垫",
+  "desc": "flag pattern print printed coir doormat",
+  "prompt": "flag pattern print printed coir doormat, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_placemat_01",
+  "file": "p_placemat_01.png",
+  "bucket": "桌垫",
+  "desc": "christmas vintage print set of printed table placemats with coasters",
+  "prompt": "christmas vintage print set of printed table placemats with coasters, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_necklace_01",
+  "file": "p_necklace_01.png",
+  "bucket": "项链",
+  "desc": "crystal and pearl beaded statement necklace",
+  "prompt": "crystal and pearl beaded statement necklace, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_necklace_02",
+  "file": "p_necklace_02.png",
+  "bucket": "项链",
+  "desc": "vintage floral glass beaded statement necklace",
+  "prompt": "vintage floral glass beaded statement necklace, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_necklace_03",
+  "file": "p_necklace_03.png",
+  "bucket": "项链",
+  "desc": "chunky acrylic flowers beaded statement necklace",
+  "prompt": "chunky acrylic flowers beaded statement necklace, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_necklace_04",
+  "file": "p_necklace_04.png",
+  "bucket": "项链",
+  "desc": "delicate silver chain beaded statement necklace",
+  "prompt": "delicate silver chain beaded statement necklace, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_earring_01",
+  "file": "p_earring_01.png",
+  "bucket": "耳环",
+  "desc": "black diamond cluster pair of crystal drop earrings",
+  "prompt": "black diamond cluster pair of crystal drop earrings, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_earring_02",
+  "file": "p_earring_02.png",
+  "bucket": "耳环",
+  "desc": "ivory shell heart pair of crystal drop earrings",
+  "prompt": "ivory shell heart pair of crystal drop earrings, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_earring_03",
+  "file": "p_earring_03.png",
+  "bucket": "耳环",
+  "desc": "green teardrop beaded pair of crystal drop earrings",
+  "prompt": "green teardrop beaded pair of crystal drop earrings, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_earring_04",
+  "file": "p_earring_04.png",
+  "bucket": "耳环",
+  "desc": "vintage opal flower pair of crystal drop earrings",
+  "prompt": "vintage opal flower pair of crystal drop earrings, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bracelet_01",
+  "file": "p_bracelet_01.png",
+  "bucket": "手链",
+  "desc": "pearl and crystal beaded bracelet",
+  "prompt": "pearl and crystal beaded bracelet, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bracelet_02",
+  "file": "p_bracelet_02.png",
+  "bucket": "手链",
+  "desc": "silver turquoise ring beaded bracelet",
+  "prompt": "silver turquoise ring beaded bracelet, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bracelet_03",
+  "file": "p_bracelet_03.png",
+  "bucket": "手链",
+  "desc": "black glass bead beaded bracelet",
+  "prompt": "black glass bead beaded bracelet, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_hairaccessory_01",
+  "file": "p_hairaccessory_01.png",
+  "bucket": "发饰",
+  "desc": "large black rhinestone clip decorative hair accessory",
+  "prompt": "large black rhinestone clip decorative hair accessory, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_charm_01",
+  "file": "p_charm_01.png",
+  "bucket": "挂饰配饰",
+  "desc": "crystal cross phone keyring charm",
+  "prompt": "crystal cross phone keyring charm, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_charm_02",
+  "file": "p_charm_02.png",
+  "bucket": "挂饰配饰",
+  "desc": "knitted bear keyring charm",
+  "prompt": "knitted bear keyring charm, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_charm_03",
+  "file": "p_charm_03.png",
+  "bucket": "挂饰配饰",
+  "desc": "ivory and gold bag keyring charm",
+  "prompt": "ivory and gold bag keyring charm, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_clock_01",
+  "file": "p_clock_01.png",
+  "bucket": "挂钟",
+  "desc": "red vintage kitchen style round retro wall clock",
+  "prompt": "red vintage kitchen style round retro wall clock, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_nightlight_01",
+  "file": "p_nightlight_01.png",
+  "bucket": "夜灯",
+  "desc": "red mushroom shape small novelty LED night light",
+  "prompt": "red mushroom shape small novelty LED night light, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_fairyLights_01",
+  "file": "p_fairyLights_01.png",
+  "bucket": "灯串",
+  "desc": "santa claus novelty string of decorative fairy lights",
+  "prompt": "santa claus novelty string of decorative fairy lights, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_lamp_01",
+  "file": "p_lamp_01.png",
+  "bucket": "灯具",
+  "desc": "retro polka dot shade vintage table lamp",
+  "prompt": "retro polka dot shade vintage table lamp, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_frame_01",
+  "file": "p_frame_01.png",
+  "bucket": "相框",
+  "desc": "pink flocked vintage picture frame",
+  "prompt": "pink flocked vintage picture frame, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_frame_02",
+  "file": "p_frame_02.png",
+  "bucket": "相框",
+  "desc": "cream heart clip vintage picture frame",
+  "prompt": "cream heart clip vintage picture frame, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tinbox_01",
+  "file": "p_tinbox_01.png",
+  "bucket": "铁盒",
+  "desc": "vintage paisley print small embossed tin box",
+  "prompt": "vintage paisley print small embossed tin box, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_trinketbox_01",
+  "file": "p_trinketbox_01.png",
+  "bucket": "饰品盒",
+  "desc": "cream ceramic with lid small decorative ceramic trinket box",
+  "prompt": "cream ceramic with lid small decorative ceramic trinket box, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_trinketbox_02",
+  "file": "p_trinketbox_02.png",
+  "bucket": "饰品盒",
+  "desc": "sweetheart ceramic heart small decorative ceramic trinket box",
+  "prompt": "sweetheart ceramic heart small decorative ceramic trinket box, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_jar_01",
+  "file": "p_jar_01.png",
+  "bucket": "果酱罐",
+  "desc": "pink lidded glass preserve jar",
+  "prompt": "pink lidded glass preserve jar, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_jar_02",
+  "file": "p_jar_02.png",
+  "bucket": "果酱罐",
+  "desc": "green lidded glass preserve jar",
+  "prompt": "green lidded glass preserve jar, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_piggybank_01",
+  "file": "p_piggybank_01.png",
+  "bucket": "存钱罐",
+  "desc": "mushroom shaped ceramic piggy bank",
+  "prompt": "mushroom shaped ceramic piggy bank, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cakestand_01",
+  "file": "p_cakestand_01.png",
+  "bucket": "蛋糕架",
+  "desc": "white lace edge tiered vintage cake stand",
+  "prompt": "white lace edge tiered vintage cake stand, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cakestand_02",
+  "file": "p_cakestand_02.png",
+  "bucket": "蛋糕架",
+  "desc": "red polka dot tiered vintage cake stand",
+  "prompt": "red polka dot tiered vintage cake stand, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cakestand_03",
+  "file": "p_cakestand_03.png",
+  "bucket": "蛋糕架",
+  "desc": "pink glass small tiered vintage cake stand",
+  "prompt": "pink glass small tiered vintage cake stand, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_01",
+  "file": "p_tableware_01.png",
+  "bucket": "盘碗餐具",
+  "desc": "red polka dot ceramic serving bowl",
+  "prompt": "red polka dot ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_02",
+  "file": "p_tableware_02.png",
+  "bucket": "盘碗餐具",
+  "desc": "yellow floral design ceramic serving bowl",
+  "prompt": "yellow floral design ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_03",
+  "file": "p_tableware_03.png",
+  "bucket": "盘碗餐具",
+  "desc": "large french country fruit bowl ceramic serving bowl",
+  "prompt": "large french country fruit bowl ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_04",
+  "file": "p_tableware_04.png",
+  "bucket": "盘碗餐具",
+  "desc": "white porcelain rose motif ceramic serving bowl",
+  "prompt": "white porcelain rose motif ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_05",
+  "file": "p_tableware_05.png",
+  "bucket": "盘碗餐具",
+  "desc": "blue and white striped ceramic serving bowl",
+  "prompt": "blue and white striped ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_06",
+  "file": "p_tableware_06.png",
+  "bucket": "盘碗餐具",
+  "desc": "pink heart shaped ceramic serving bowl",
+  "prompt": "pink heart shaped ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_tableware_07",
+  "file": "p_tableware_07.png",
+  "bucket": "盘碗餐具",
+  "desc": "green leaf pattern ceramic serving bowl",
+  "prompt": "green leaf pattern ceramic serving bowl, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_baking_01",
+  "file": "p_baking_01.png",
+  "bucket": "烘焙",
+  "desc": "polka dot assorted set of paper cupcake cases with baking molds",
+  "prompt": "polka dot assorted set of paper cupcake cases with baking molds, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_baking_02",
+  "file": "p_baking_02.png",
+  "bucket": "烘焙",
+  "desc": "dinosaur printed set of paper cupcake cases with baking molds",
+  "prompt": "dinosaur printed set of paper cupcake cases with baking molds, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_baking_03",
+  "file": "p_baking_03.png",
+  "bucket": "烘焙",
+  "desc": "pastel fairy cake set of paper cupcake cases with baking molds",
+  "prompt": "pastel fairy cake set of paper cupcake cases with baking molds, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_baking_04",
+  "file": "p_baking_04.png",
+  "bucket": "烘焙",
+  "desc": "christmas leaf printed set of paper cupcake cases with baking molds",
+  "prompt": "christmas leaf printed set of paper cupcake cases with baking molds, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_apron_01",
+  "file": "p_apron_01.png",
+  "bucket": "围裙",
+  "desc": "child size apple print printed cotton apron",
+  "prompt": "child size apple print printed cotton apron, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cushion_01",
+  "file": "p_cushion_01.png",
+  "bucket": "布艺抱枕",
+  "desc": "green peony floral printed cushion cover",
+  "prompt": "green peony floral printed cushion cover, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cushion_02",
+  "file": "p_cushion_02.png",
+  "bucket": "布艺抱枕",
+  "desc": "blue checked rose printed cushion cover",
+  "prompt": "blue checked rose printed cushion cover, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_flowers_01",
+  "file": "p_flowers_01.png",
+  "bucket": "人造花",
+  "desc": "white hydrangea artificial flower arrangement in a vase",
+  "prompt": "white hydrangea artificial flower arrangement in a vase, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_flowers_02",
+  "file": "p_flowers_02.png",
+  "bucket": "人造花",
+  "desc": "pink foxglove stems artificial flower arrangement in a vase",
+  "prompt": "pink foxglove stems artificial flower arrangement in a vase, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wateringcan_01",
+  "file": "p_wateringcan_01.png",
+  "bucket": "园艺浇水",
+  "desc": "vintage zinc decorative metal watering can",
+  "prompt": "vintage zinc decorative metal watering can, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wateringcan_02",
+  "file": "p_wateringcan_02.png",
+  "bucket": "园艺浇水",
+  "desc": "pink rabbit shaped decorative metal watering can",
+  "prompt": "pink rabbit shaped decorative metal watering can, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_scale_01",
+  "file": "p_scale_01.png",
+  "bucket": "厨房秤",
+  "desc": "red retro mechanical kitchen scale",
+  "prompt": "red retro mechanical kitchen scale, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_utensil_01",
+  "file": "p_utensil_01.png",
+  "bucket": "杂货工具",
+  "desc": "food pantry design wooden spoons kitchen utensil set",
+  "prompt": "food pantry design wooden spoons kitchen utensil set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_utensil_02",
+  "file": "p_utensil_02.png",
+  "bucket": "杂货工具",
+  "desc": "heart shaped measuring spoons pair kitchen utensil set",
+  "prompt": "heart shaped measuring spoons pair kitchen utensil set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_bath_01",
+  "file": "p_bath_01.png",
+  "bucket": "沐浴皂碟",
+  "desc": "apple shaped sponge bath accessory set",
+  "prompt": "apple shaped sponge bath accessory set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wallsign_01",
+  "file": "p_wallsign_01.png",
+  "bucket": "门牌标牌",
+  "desc": "ladies and gentlemen design vintage metal wall sign",
+  "prompt": "ladies and gentlemen design vintage metal wall sign, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_knob_01",
+  "file": "p_knob_01.png",
+  "bucket": "拉手把手",
+  "desc": "crackle glaze cream ceramic drawer knob handle",
+  "prompt": "crackle glaze cream ceramic drawer knob handle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_knob_02",
+  "file": "p_knob_02.png",
+  "bucket": "拉手把手",
+  "desc": "polka dot red glazed ceramic drawer knob handle",
+  "prompt": "polka dot red glazed ceramic drawer knob handle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_knob_03",
+  "file": "p_knob_03.png",
+  "bucket": "拉手把手",
+  "desc": "crackle glaze mint green ceramic drawer knob handle",
+  "prompt": "crackle glaze mint green ceramic drawer knob handle, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_stationery_01",
+  "file": "p_stationery_01.png",
+  "bucket": "书签文具",
+  "desc": "beaded silver bookmark notebook and stationery set",
+  "prompt": "beaded silver bookmark notebook and stationery set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_stationery_02",
+  "file": "p_stationery_02.png",
+  "bucket": "书签文具",
+  "desc": "vintage travel journal notebook and stationery set",
+  "prompt": "vintage travel journal notebook and stationery set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_stationery_03",
+  "file": "p_stationery_03.png",
+  "bucket": "书签文具",
+  "desc": "floral doodle notebook notebook and stationery set",
+  "prompt": "floral doodle notebook notebook and stationery set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_stationery_04",
+  "file": "p_stationery_04.png",
+  "bucket": "书签文具",
+  "desc": "coloured pencils in tin notebook and stationery set",
+  "prompt": "coloured pencils in tin notebook and stationery set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_plush_01",
+  "file": "p_plush_01.png",
+  "bucket": "玩具玩偶",
+  "desc": "doctor bag shaped plush toy",
+  "prompt": "doctor bag shaped plush toy, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_plush_02",
+  "file": "p_plush_02.png",
+  "bucket": "玩具玩偶",
+  "desc": "robot shaped plush toy",
+  "prompt": "robot shaped plush toy, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_plush_03",
+  "file": "p_plush_03.png",
+  "bucket": "玩具玩偶",
+  "desc": "knitted rabbit doll plush toy",
+  "prompt": "knitted rabbit doll plush toy, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_magnet_01",
+  "file": "p_magnet_01.png",
+  "bucket": "磁铁贴纸",
+  "desc": "jam jar shaped set of decorative fridge magnets",
+  "prompt": "jam jar shaped set of decorative fridge magnets, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_xmastree_01",
+  "file": "p_xmastree_01.png",
+  "bucket": "圣诞树",
+  "desc": "white frosted 60cm small artificial christmas tree",
+  "prompt": "white frosted 60cm small artificial christmas tree, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_xmasdeco_01",
+  "file": "p_xmasdeco_01.png",
+  "bucket": "圣诞装饰",
+  "desc": "giant retro cracker christmas decoration",
+  "prompt": "giant retro cracker christmas decoration, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_easter_01",
+  "file": "p_easter_01.png",
+  "bucket": "复活节",
+  "desc": "painted rabbit colourful easter decoration",
+  "prompt": "painted rabbit colourful easter decoration, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_easter_02",
+  "file": "p_easter_02.png",
+  "bucket": "复活节",
+  "desc": "hanging painted egg colourful easter decoration",
+  "prompt": "hanging painted egg colourful easter decoration, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_aroma_01",
+  "file": "p_aroma_01.png",
+  "bucket": "香薰",
+  "desc": "jasmine floral scented candle in a glass jar",
+  "prompt": "jasmine floral scented candle in a glass jar, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wicker_01",
+  "file": "p_wicker_01.png",
+  "bucket": "藤编饰品",
+  "desc": "natural willow large woven willow heart decoration",
+  "prompt": "natural willow large woven willow heart decoration, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_wicker_02",
+  "file": "p_wicker_02.png",
+  "bucket": "藤编饰品",
+  "desc": "white wicker small woven willow heart decoration",
+  "prompt": "white wicker small woven willow heart decoration, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_giftset_01",
+  "file": "p_giftset_01.png",
+  "bucket": "礼盒",
+  "desc": "baby gift set blue theme gift box set",
+  "prompt": "baby gift set blue theme gift box set, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_chalkboard_01",
+  "file": "p_chalkboard_01.png",
+  "bucket": "黑板",
+  "desc": "hanging slate tile small natural slate chalkboard",
+  "prompt": "hanging slate tile small natural slate chalkboard, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_furniture_01",
+  "file": "p_furniture_01.png",
+  "bucket": "家具",
+  "desc": "pastel painted chair small vintage wooden furniture piece",
+  "prompt": "pastel painted chair small vintage wooden furniture piece, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_furniture_02",
+  "file": "p_furniture_02.png",
+  "bucket": "家具",
+  "desc": "purple bar stool small vintage wooden furniture piece",
+  "prompt": "purple bar stool small vintage wooden furniture piece, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_ornament_01",
+  "file": "p_ornament_01.png",
+  "bucket": "摆件",
+  "desc": "blue and green geisha lady decorative ornamental figurine",
+  "prompt": "blue and green geisha lady decorative ornamental figurine, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_ornament_02",
+  "file": "p_ornament_02.png",
+  "bucket": "摆件",
+  "desc": "golden fishing gnome decorative ornamental figurine",
+  "prompt": "golden fishing gnome decorative ornamental figurine, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_cameratoy_01",
+  "file": "p_cameratoy_01.png",
+  "bucket": "相机玩具",
+  "desc": "portable speaker case novelty retro camera toy",
+  "prompt": "portable speaker case novelty retro camera toy, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_generic_01",
+  "file": "p_generic_01.png",
+  "bucket": "通用",
+  "desc": "ceramic small homeware gift item on a white background",
+  "prompt": "ceramic small homeware gift item on a white background, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_generic_02",
+  "file": "p_generic_02.png",
+  "bucket": "通用",
+  "desc": "wooden small homeware gift item on a white background",
+  "prompt": "wooden small homeware gift item on a white background, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ },
+ {
+  "id": "p_generic_03",
+  "file": "p_generic_03.png",
+  "bucket": "通用",
+  "desc": "pastel painted small homeware gift item on a white background",
+  "prompt": "pastel painted small homeware gift item on a white background, professional e-commerce product photo, centred on a clean pure white seamless background, soft even studio lighting, subtle soft shadow, sharp focus, square composition, no text, no watermark, no people, no logo."
+ }
+]

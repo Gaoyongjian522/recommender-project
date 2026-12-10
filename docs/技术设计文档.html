@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个性化"猜你喜欢"技术设计文档 · recommender_project</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 520px at 8% -10%, #e8ebff 0%, rgba(232,235,255,0) 62%),
+    radial-gradient(900px 460px at 100% 0%, #fdeef6 0%, rgba(253,238,246,0) 58%),
+    #f4f5fb;
+  background-attachment:fixed;
+  color:#0f172a; font-size:14px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.navbar {
+  background:linear-gradient(105deg,#312e81 0%,#4f46e5 46%,#7c3aed 100%);
+  color:#fff; padding:28px 0;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset, 0 6px 22px rgba(49,46,129,.22);
+}
+.nav-inner { width:min(1200px, calc(100% - 40px)); margin:0 auto; }
+.navbar h1 { font-size:23px; font-weight:800; letter-spacing:-.3px; margin-bottom:7px; }
+.navbar p { font-size:12.5px; opacity:.82; max-width:900px; }
+.chips { margin-top:12px; }
+.chips span { display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:3px 13px; font-size:12px; margin:0 8px 6px 0; }
+.container { width:min(1200px, calc(100% - 40px)); margin:26px auto 40px; }
+.card {
+  background:#fff; border:1px solid #e7eaf3; border-radius:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+  padding:24px 26px; margin-bottom:20px;
+}
+h2.sec {
+  font-size:18px; font-weight:800; color:#1e1b4b; margin-bottom:14px;
+  padding-left:12px; border-left:4px solid #5b52ea;
+  letter-spacing:-.2px;
+}
+h3.sub { font-size:15px; font-weight:700; color:#1e1b4b; margin:18px 0 8px; }
+p.note { color:#495366; font-size:13px; margin:6px 0 10px; }
+table { width:100%; border-collapse:collapse; font-size:12.8px; margin:8px 0 6px; }
+th { background:#eef0ff; color:#3730a3; text-align:left; font-weight:700; }
+th, td { border:1px solid #e7eaf3; padding:8px 11px; vertical-align:top; }
+tr:nth-child(even) td { background:#fafbff; }
+code.k { background:#eef0ff; border:1px solid #dcd8ff; border-radius:6px; padding:1px 7px; font-size:12px; color:#3730a3; font-family:Consolas,monospace; }
+.mono { font-family:Consolas,"Cascadia Mono",monospace; font-size:12px; }
+.mod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:8px; }
+.mod { border:1px solid #e7eaf3; border-radius:13px; padding:15px 17px; background:#f8f9fd; }
+.mod b { color:#1e1b4b; }
+.mod .file { font-family:Consolas,monospace; font-size:11.5px; color:#8b95a8; margin-top:5px; word-break:break-all; }
+.mod p { font-size:12.5px; color:#495366; margin-top:4px; }
+.svg-box { border:1px solid #e7eaf3; border-radius:13px; background:#fff; padding:8px 4px; overflow-x:auto; }
+.svg-box svg { width:100%; height:auto; display:block; }
+.badge { display:inline-block; font-size:12px; padding:2px 11px; border-radius:999px; background:#e7f7f1; color:#059669; font-weight:600; margin-right:8px; }
+.flow-list li { margin:5px 0 5px 22px; }
+.footer { text-align:center; color:#8b95a8; font-size:12px; padding:16px 0 30px; }
+.toc a { color:#4f46e5; margin-right:16px; font-size:13px; font-weight:600; text-decoration:none; }
+.toc a:hover { text-decoration:underline; }
+
+@media (max-width:760px) {
+  .mod-grid { grid-template-columns:1fr; }
+  .navbar { padding:20px 0; }
+  .navbar h1 { font-size:19px; }
+}
+</style>
+</head>
+<body>
+
+<div class="navbar"><div class="nav-inner">
+  <h1>个性化"猜你喜欢"技术设计文档</h1>
+  <p>recommender_project · 在相似商品推荐（UserCF + ItemCF）基础上扩展多用户个性化推荐流，并用时序图描述核心流程</p>
+  <div class="chips"><span>用户服务</span><span>推荐服务</span><span>商品服务</span><span>行为采集</span><span>前端页面</span></div>
+</div></div>
+
+<div class="container">
+
+<div class="card toc">
+  <b>提交内容导航：</b>
+  <a href="#s0">功能要求对照</a>
+  <a href="#s1">① 数据与存储设计说明</a>
+  <a href="#s2">② 接口设计清单</a>
+  <a href="#s3">③ 时序图 ×2</a>
+  <a href="#s4">④ 实时插入实现说明</a>
+  <a href="#s5">系统模块划分</a>
+  <a href="#s6">思考题（选做）</a>
+</div>
+
+<!-- ================= 功能要求对照 ================= -->
+<div class="card" id="s0">
+  <h2 class="sec">〇、功能要求对照（任务书 → 项目实现）</h2>
+  <table>
+    <tr><th style="width:44%">任务书功能要求</th><th>本项目实现（路由 / 文件 / 验证）</th></tr>
+    <tr>
+      <td><b>1. 至少 3 个用户账号登录，各自看到不同的推荐内容</b></td>
+      <td><span class="mono">/login</span> 三个演示账号一键登录（user_a / user_b / user_c，密码 demo123），分别绑定真实客户 CustomerID 16272 / 14288 / 12732；登录后 Session 记录 uid，推荐服务按人召回。三人推荐流互不相同已由自测验证（<span class="mono">test_guess.py</span> 第 7 项）。</td>
+    </tr>
+    <tr>
+      <td><b>2. "猜你喜欢"页面展示该用户的个性化推荐</b></td>
+      <td><span class="mono">/guess</span> 页面 + <span class="mono">/api/feed?page=N</span> 接口：UserCF 邻居召回 + ItemCF（流行度惩罚版）兴趣延伸 → log(1+购买人数) 衰减精排 → 类目打散，整流 128 件候选、每页 8 件（<span class="mono">recommender/feed_engine.py</span>）。</td>
+    </tr>
+    <tr>
+      <td><b>3. 点击商品进入详情页，展示相似商品推荐</b></td>
+      <td>卡片商品名链接到 <span class="mono">/product/&lt;code&gt;</span>：同时展示基础余弦版与流行度惩罚版两版 Top-8 相似商品（相似度、共同购买人数对照，<span class="mono">app.py</span> product_page）。</td>
+    </tr>
+    <tr>
+      <td><b>4. 点击过的商品的相似商品实时插入推荐流</b></td>
+      <td>「看相似」按钮 → 异步上报 <span class="mono">/api/behavior</span> + 拉取 <span class="mono">/api/similar/&lt;code&gt;</span> → 前端去重后把相似商品插入推荐流顶部并打「插入」标记，页面不刷新、分页游标不受影响（详见提交④与时序图 2）。</td>
+    </tr>
+  </table>
+  <p class="note">下文"关键流程总览"表与任务书《关键流程设计》五行流程（用户登录 / 加载猜你喜欢 / 点击商品进详情页 / 实时插入相似商品 / 下拉刷新）一一对应。</p>
+</div>
+
+<!-- ================= 模块划分 ================= -->
+<div class="card" id="s5">
+  <h2 class="sec">一、系统模块划分</h2>
+  <div class="mod-grid">
+    <div class="mod"><b>① 用户服务（登录、鉴权）</b>
+      <div class="file">api/api_server.py · api/security_utils.py · app.py /login</div>
+      <p>注册/登录、RSA 混合加密上送密码、Token 签发（API 端）；Web 展示端用 Session 绑定 CustomerID。登录后所有推荐请求都带用户身份。</p></div>
+    <div class="mod"><b>② 推荐服务（召回、精排、打散）</b>
+      <div class="file">recommender/cf_engine.py · recommender/feed_engine.py</div>
+      <p>UserCF 邻居召回 + ItemCF（流行度惩罚版）兴趣延伸，log(1+购买人数) 衰减精排，类目滑窗打散，进程内缓存整条推荐流。</p></div>
+    <div class="mod"><b>③ 商品服务（详情、相似商品）</b>
+      <div class="file">app.py /product/&lt;code&gt; · api 接口 5/6 · utils/data_loader.py</div>
+      <p>商品详情、基础/惩罚两版相似商品查询（预计算稀疏相似度矩阵，O(1) 查询）。</p></div>
+    <div class="mod"><b>④ 行为采集服务（点击日志）</b>
+      <div class="file">app.py /api/behavior → outputs/behavior/click_log.jsonl</div>
+      <p>前端异步上报点击行为，逐行 JSON 落盘；生产演进为 Kafka + Flink 实时特征。</p></div>
+    <div class="mod"><b>⑤ 前端页面</b>
+      <div class="file">templates/login.html · guess.html · product.html</div>
+      <p>登录页（3 个演示账号）、猜你喜欢页（分页流 + 实时插入 JS）、商品详情页（相似商品对照）。</p></div>
+    <div class="mod"><b>⑥ 数据与模型底座</b>
+      <div class="file">date/ · models/ · model/cf_results.pkl</div>
+      <p>三级漏斗清洗后的交易数据、Item2Vec / UserCF / ItemCF 预计算产物，启动时一次性加载。</p></div>
+  </div>
+
+  <h3 class="sub">关键流程总览（对应任务书"关键流程设计"）</h3>
+  <table>
+    <tr><th style="width:180px">流程</th><th>技术方案</th></tr>
+    <tr><td>用户登录</td><td>登录成功后 Session 写入 <code class="k">uid=CustomerID</code>，后续请求以 Session Cookie 绑定身份；API 端为 Bearer Token（40101/40102 错误码）。</td></tr>
+    <tr><td>加载"猜你喜欢"</td><td>前端异步调 <code class="k">/api/feed?page=N</code>；服务端按"召回→精排→打散"整流生成并缓存，分页切片返回。见<b>时序图 1</b>。</td></tr>
+    <tr><td>点击商品进详情页</td><td>卡片商品名链接到 <code class="k">/product/&lt;code&gt;</code>，详情页展示基础/惩罚两版相似商品。</td></tr>
+    <tr><td>实时插入相似商品</td><td>点击「看相似」→ 异步上报行为 + 拉相似接口 → 前端把相似商品插入流顶部（去重）。见<b>时序图 2</b>。</td></tr>
+    <tr><td>下拉刷新（分页）</td><td>滚动触底自动 <code class="k">page+1</code> 拉取，游标由 has_more 控制，不重不漏。</td></tr>
+  </table>
+</div>
+
+<!-- ================= 提交1 ================= -->
+<div class="card" id="s1">
+  <h2 class="sec">提交内容 ① 数据与存储设计说明</h2>
+
+  <h3 class="sub">1. 关键表设计</h3>
+  <table>
+    <tr><th style="width:150px">表</th><th>关键字段</th><th>存储现状</th></tr>
+    <tr><td>用户表 <span class="mono">users</span></td><td>username（主键）、user_id、salt、password_hash（PBKDF2/散列）、created_at</td><td><span class="mono">api/users.json</span>（开发态模拟库；生产换 MySQL，接口不变）</td></tr>
+    <tr><td>商品表 <span class="mono">products</span></td><td>StockCode（主键）、Description（英文名）、Chinese_Description（中文名）、Product_Category（品类）</td><td><span class="mono">date/raw/products.csv</span>，启动加载进内存 <span class="mono">prod_map</span></td></tr>
+    <tr><td>交易表 <span class="mono">clean_transactions</span></td><td>CustomerID、InvoiceNo、StockCode、InvoiceDate、Quantity、UnitPrice、Amount（用户-商品共现来源）</td><td><span class="mono">date/processed/clean_transactions.csv</span>（397,884 条）</td></tr>
+    <tr><td>行为日志表 <span class="mono">click_log</span></td><td>ts、uid、action（click/click_similar…）、stock_code、source</td><td><span class="mono">outputs/behavior/click_log.jsonl</span>（追加写）</td></tr>
+  </table>
+
+  <h3 class="sub">2. 推荐结果缓存（Redis 设计）</h3>
+  <table>
+    <tr><th style="width:260px">Key 设计</th><th>类型</th><th>说明</th></tr>
+    <tr><td><code class="k">feed:{uid}</code></td><td>List（整条推荐流的商品码）</td><td>整流生成一次，分页按 offset 切片；TTL 5 分钟，用户点击行为触发失效重算，兼顾实时性与命中率。本项目现状为进程内 <span class="mono">feed_cache</span>，接口不变可平替。</td></tr>
+    <tr><td><code class="k">sim:{code}</code></td><td>ZSet（member=相似商品码，score=相似度）</td><td>ItemCF 惩罚版 Top-50 邻居，实时插入接口 <span class="mono">ZRANGE</span> 直接取 Top-N；现状为 <span class="mono">model/cf_results.pkl</span> 稀疏矩阵 + <span class="mono">item_index</span> 倒排映射。</td></tr>
+    <tr><td><code class="k">profile:{uid}</code></td><td>Hash（已购集合、品类偏好）</td><td>召回过滤"已购不重复推荐"；现状从交易表实时求集合。</td></tr>
+  </table>
+
+  <h3 class="sub">3. 相似商品如何存储与查询</h3>
+  <p class="note">离线层预计算：UserCF / ItemCF 相似度在训练期一次性算好（Top-K 保留，稀疏存储），查询期只做 O(1) 取行 + Top-N 截断，无需在线两两比对；惩罚版 <span class="mono">w = C(i,j) / (√(|N(i)|·|N(j)|)·log(1+C(i,j)))</span> 抑制热门商品头部效应。离线预计算 + 在线直查是本项目查询毫秒级返回的原因。</p>
+</div>
+
+<!-- ================= 提交2 ================= -->
+<div class="card" id="s2">
+  <h2 class="sec">提交内容 ② 接口设计清单</h2>
+  <p class="note">统一响应结构 <span class="mono">{code, message, data, request_id, server_time}</span>（API 服务端）；Web 端内部接口同构复用。鉴权：Web 端 Session Cookie / API 端 Bearer Token。</p>
+  <table>
+    <tr><th style="width:56px">分组</th><th style="width:64px">方法</th><th style="width:250px">路径</th><th>入参</th><th>出参（data）</th></tr>
+    <tr><td rowspan="2">用户服务</td><td>POST</td><td class="mono">/api/v1/auth/login</td><td>username、password（RSA 混合加密上送）</td><td>user_id、username、token（签发有效凭证）</td></tr>
+    <tr><td>POST</td><td class="mono">/login（Web 展示端）</td><td>username、password（演示账号一键登录）</td><td>302 → /guess，Session 绑定 uid</td></tr>
+    <tr><td rowspan="2">推荐服务</td><td>GET</td><td class="mono">/api/feed?page=N</td><td>page（≥1，登录态）</td><td>page、page_size=8、total、has_more、items[]（code/name_cn/category/buyers/reason）</td></tr>
+    <tr><td>GET</td><td class="mono">/api/v1/products/&lt;code&gt;/similar</td><td>top_n（1~20）、algo（cosine/penalized），需 Token</td><td>stock_code、algorithm、count、items[]（含 similarity）</td></tr>
+    <tr><td rowspan="2">商品服务</td><td>GET</td><td class="mono">/api/similar/&lt;code&gt;?top_n=N</td><td>code、top_n（≤6，登录态）</td><td>stock_code、items[]（实时插入用相似卡片）</td></tr>
+    <tr><td>GET</td><td class="mono">/api/v1/products/&lt;code&gt;</td><td>code</td><td>stock_code、name_cn、category、buyers_count</td></tr>
+    <tr><td>行为采集</td><td>POST</td><td class="mono">/api/behavior</td><td>action、stock_code、source（JSON body，登录态）</td><td>message=behavior logged（落盘 jsonl）</td></tr>
+  </table>
+  <p class="note">另有健康检查 <span class="mono">/api/v1/health</span>、RSA 公钥 <span class="mono">/api/v1/security/public-key</span>、注册 <span class="mono">/api/v1/auth/register</span>、相似用户 <span class="mono">/api/v1/users/&lt;uid&gt;/similar-users</span>，详见项目内 API 文档。错误码约定：40001 参数非法、40002 取值越界、40100/40101/40102 未登录或凭证失效、40401 资源不存在。</p>
+</div>
+
+<!-- ================= 提交3 ================= -->
+<div class="card" id="s3">
+  <h2 class="sec">提交内容 ③ 时序图（加载推荐 / 实时插入）</h2>
+  <p class="note">纯 SVG 绘制，可直接截图放入实验报告；对应流程为图中真实代码路径。</p>
+
+  <h3 class="sub"><span class="badge">时序图 1</span>加载"猜你喜欢"：用户 → 前端 → 用户服务 → 推荐服务（召回/精排/打散）→ 返回列表 → 前端展示</h3>
+  <div class="svg-box">
+<svg viewBox="0 0 1060 746" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,PingFang SC,sans-serif" role="img" aria-label="时序图1：加载猜你喜欢">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb2"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8e5a"/></marker></defs>
+<line x1="100.0" y1="86" x2="100.0" y2="734" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="325.0" y1="86" x2="325.0" y2="734" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="550.0" y1="86" x2="550.0" y2="734" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="775.0" y1="86" x2="775.0" y2="734" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="1000.0" y1="86" x2="1000.0" y2="734" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="25.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="100.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">用户</text>
+<text x="100.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">浏览器</text>
+<rect x="250.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="325.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">前端页面</text>
+<text x="325.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">guess.html</text>
+<rect x="475.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="550.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">用户服务</text>
+<text x="550.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">Session 鉴权</text>
+<rect x="700.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="775.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">推荐服务</text>
+<text x="775.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">feed_engine</text>
+<rect x="925.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="1000.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">缓存</text>
+<text x="1000.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">进程内/Redis</text>
+<line x1="100.0" y1="118" x2="325.0" y2="118" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="168.5" y="96" width="88.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="109" text-anchor="middle" font-size="11.5" fill="#40556b">打开「猜你喜欢」页面</text>
+<line x1="325.0" y1="164" x2="550.0" y2="164" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="325.1" y="142" width="224.8" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="437.5" y="155" text-anchor="middle" font-size="11.5" fill="#40556b">GET /guess（携带 Session Cookie）</text>
+<line x1="550.0" y1="210" x2="325.0" y2="210" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="321.5" y="188" width="232.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="437.5" y="201" text-anchor="middle" font-size="11.5" fill="#40556b">校验通过：Session 绑定 uid=CustomerID</text>
+<line x1="325.0" y1="256" x2="775.0" y2="256" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="470.0" y="234" width="160.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550.0" y="247" text-anchor="middle" font-size="11.5" fill="#40556b">GET /api/feed?page=1</text>
+<line x1="775.0" y1="302" x2="1000.0" y2="302" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="821.9" y="280" width="131.2" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="887.5" y="293" text-anchor="middle" font-size="11.5" fill="#40556b">查推荐缓存 feed:{uid}</text>
+<line x1="1000.0" y1="348" x2="775.0" y2="348" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="857.5" y="326" width="60" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="887.5" y="339" text-anchor="middle" font-size="11.5" fill="#40556b">未命中</text>
+<path d="M 775.0,394 h 52 v 20 h -46" fill="none" stroke="#b26a00" stroke-width="1.8" marker-end="url(#aro)"/>
+<text x="837.0" y="408" font-size="11.5" fill="#b26a00">召回(UserCF邻居+ItemCF延伸) → 精排(流行度衰减) → 类目打散</text>
+<line x1="775.0" y1="440" x2="1000.0" y2="440" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="789.5" y="418" width="196.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="887.5" y="431" text-anchor="middle" font-size="11.5" fill="#40556b">回写缓存 feed:{uid}（TTL 5 分钟）</text>
+<line x1="775.0" y1="486" x2="325.0" y2="486" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="455.6" y="464" width="188.8" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550.0" y="477" text-anchor="middle" font-size="11.5" fill="#40556b">返回 items[]（8 件/页，含商品卡数据）</text>
+<line x1="325.0" y1="532" x2="100.0" y2="532" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="175.7" y="510" width="73.6" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="523" text-anchor="middle" font-size="11.5" fill="#40556b">渲染商品卡片列表</text>
+<line x1="100.0" y1="578" x2="325.0" y2="578" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="179.3" y="556" width="66.4" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="569" text-anchor="middle" font-size="11.5" fill="#40556b">下拉刷新到底部</text>
+<line x1="325.0" y1="624" x2="775.0" y2="624" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="448.4" y="602" width="203.20000000000002" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550.0" y="615" text-anchor="middle" font-size="11.5" fill="#40556b">GET /api/feed?page=2（分页拉取）</text>
+<line x1="325.0" y1="670" x2="100.0" y2="670" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="179.3" y="648" width="66.4" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="661" text-anchor="middle" font-size="11.5" fill="#40556b">追加渲染下一页</text>
+</svg>
+  </div>
+
+  <h3 class="sub" style="margin-top:26px"><span class="badge">时序图 2</span>实时插入相似商品：用户点击 → 前端 → 行为采集服务 → 推荐服务 → 返回相似商品 → 前端插入推荐流</h3>
+  <div class="svg-box">
+<svg viewBox="0 0 1060 608" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,PingFang SC,sans-serif" role="img" aria-label="时序图2：实时插入相似商品">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb2"/></marker><marker id="aro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b26a00"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e8e5a"/></marker></defs>
+<line x1="100.0" y1="86" x2="100.0" y2="596" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="325.0" y1="86" x2="325.0" y2="596" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="550.0" y1="86" x2="550.0" y2="596" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="775.0" y1="86" x2="775.0" y2="596" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="1000.0" y1="86" x2="1000.0" y2="596" stroke="#b9c8d6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="25.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="100.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">用户</text>
+<text x="100.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">点击行为</text>
+<rect x="250.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="325.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">前端页面</text>
+<text x="325.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">guess.html JS</text>
+<rect x="475.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="550.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">行为采集服务</text>
+<text x="550.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">click_log.jsonl</text>
+<rect x="700.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="775.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">推荐服务</text>
+<text x="775.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">cf_engine</text>
+<rect x="925.0" y="34" width="150" height="52" rx="9" fill="#eef3f8" stroke="#2f6fb2" stroke-width="1.6"/>
+<text x="1000.0" y="55" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3a5f">相似缓存</text>
+<text x="1000.0" y="74" text-anchor="middle" font-size="10.5" fill="#7f8c9b">sim:{code}</text>
+<line x1="100.0" y1="118" x2="325.0" y2="118" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="164.9" y="96" width="95.2" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="109" text-anchor="middle" font-size="11.5" fill="#40556b">点击商品卡片「看相似」</text>
+<line x1="325.0" y1="164" x2="550.0" y2="164" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="271.1" y="142" width="332.8" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="437.5" y="155" text-anchor="middle" font-size="11.5" fill="#40556b">POST /api/behavior {action:click_similar, c…</text>
+<path d="M 550.0,210 h 52 v 20 h -46" fill="none" stroke="#b26a00" stroke-width="1.8" marker-end="url(#aro)"/>
+<text x="612.0" y="224" font-size="11.5" fill="#b26a00">追加写入一行 JSON：ts/uid/action/stock_code/source</text>
+<line x1="550.0" y1="256" x2="325.0" y2="256" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="361.1" y="234" width="152.8" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="437.5" y="247" text-anchor="middle" font-size="11.5" fill="#40556b">200 behavior logged</text>
+<line x1="325.0" y1="302" x2="775.0" y2="302" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="430.4" y="280" width="239.20000000000002" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550.0" y="293" text-anchor="middle" font-size="11.5" fill="#40556b">GET /api/similar/{code}?top_n=3</text>
+<line x1="775.0" y1="348" x2="1000.0" y2="348" stroke="#2f6fb2" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="793.1" y="326" width="188.8" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="887.5" y="339" text-anchor="middle" font-size="11.5" fill="#40556b">查相似商品 sim:{code}（惩罚版相似度）</text>
+<line x1="1000.0" y1="394" x2="775.0" y2="394" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="825.5" y="372" width="124.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="887.5" y="385" text-anchor="middle" font-size="11.5" fill="#40556b">Top-N 邻居（相似度降序）</text>
+<line x1="775.0" y1="440" x2="325.0" y2="440" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="444.8" y="418" width="210.4" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="550.0" y="431" text-anchor="middle" font-size="11.5" fill="#40556b">items[] 卡片数据（code/名称/类目/理由）</text>
+<path d="M 325.0,486 h 52 v 20 h -46" fill="none" stroke="#b26a00" stroke-width="1.8" marker-end="url(#aro)"/>
+<text x="387.0" y="500" font-size="11.5" fill="#b26a00">去重过滤：已在推荐流中的商品跳过，不重复插入</text>
+<line x1="325.0" y1="532" x2="100.0" y2="532" stroke="#1e8e5a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arg)"/>
+<rect x="132.5" y="510" width="160.0" height="18" rx="4" fill="#ffffff" fill-opacity="0.92"/>
+<text x="212.5" y="523" text-anchor="middle" font-size="11.5" fill="#40556b">相似商品实时插入推荐流顶部（页面不刷新）</text>
+</svg>
+  </div>
+</div>
+
+<!-- ================= 提交4 ================= -->
+<div class="card" id="s4">
+  <h2 class="sec">提交内容 ④ 实时插入是如何实现的</h2>
+  <p><b>本项目采用「前端插入」方案</b>：用户点击卡片「看相似」后，前端 JS 异步完成两件事——
+  ① 向 <span class="mono">/api/behavior</span> 上报点击行为（不阻塞、不等待）；
+  ② 调 <span class="mono">/api/similar/&lt;code&gt;</span> 拿 Top-3 相似商品，经去重过滤后用 <span class="mono">prepend()</span> 插入推荐流顶部并带「插入」标记，<b>页面全程不刷新</b>，主推荐流的分页游标不受影响。</p>
+  <table>
+    <tr><th style="width:120px">方案</th><th>优点</th><th>缺点</th><th>适用</th></tr>
+    <tr><td><b>前端插入</b>（本项目）</td><td>交互即时、实现简单；无需长连接；与分页流天然解耦；失败只影响本次插入</td><td>刷新页面后插入内容消失（可写回缓存补救）；逻辑分散在客户端</td><td>交互式增强场景，点击驱动</td></tr>
+    <tr><td>后端推送（SSE/WS）</td><td>服务端可主动改流（运营干预、模型热更新都能实时下发）</td><td>需维护长连接与状态一致性，服务端成本与运维复杂度高</td><td>强实时、服务端主导的流变更</td></tr>
+    <tr><td>轮询</td><td>实现最简单，兼容性好</td><td>延迟高（取决于轮询间隔）、无效请求多、浪费带宽</td><td>实时性要求低的弱网场景</td></tr>
+  </table>
+  <p class="note">选择依据：实时插入的触发方是<b>用户点击</b>而非服务端事件，"请求-响应"天然对齐，前端插入即可满足；同时行为已异步上报，后续可用日志驱动重排，兼顾简单性与可演进性。</p>
+</div>
+
+<!-- ================= 思考题 ================= -->
+<div class="card" id="s6">
+  <h2 class="sec">思考题（选做）</h2>
+  <h3 class="sub">1. 实时插入用前端插入还是后端推送更好？</h3>
+  <p class="note">见提交④对比表：点击驱动选前端插入（简单即时），服务端事件驱动（热更新、运营干预）才需要推送。两者可并存——平时前端插入，重大流变更走推送。</p>
+  <h3 class="sub">2. 点击频繁，推荐流如何避免被相似商品刷屏？</h3>
+  <ul class="flow-list">
+    <li><b>去重</b>：插入前比对已在流的商品码，重复跳过（已实现）；</li>
+    <li><b>节流</b>：同一商品 60s 内只插一次，全局按 Token 桶限频（如 10s 最多 1 组）；</li>
+    <li><b>配额</b>：单次会话最多插入 N 组，超出折叠为「相似推荐」抽屉，不挤占主流；</li>
+    <li><b>淘汰</b>：插入项带衰减权重，下拉翻页时把过旧的插入项沉底或移除。</li>
+  </ul>
+  <h3 class="sub">3. 时序图中哪些环节可以做缓存优化？</h3>
+  <ul class="flow-list">
+    <li>Session/Token 校验结果短缓存（减少每请求解密验证）；</li>
+    <li><code class="k">feed:{uid}</code> 整流缓存（最大头，命中即省去召回+精排+打散全链路）；</li>
+    <li><code class="k">sim:{code}</code> 相似商品 ZSet（点击→插入的毫秒级响应关键）；</li>
+    <li>商品名称/类目映射表全量驻内存（纯静态数据，免重复查表）。</li>
+  </ul>
+</div>
+
+</div>
+<div class="footer">recommender_project · 技术设计文档 · 生成于 2026-09-23 19:56 · 本地运行：python app.py → http://127.0.0.1:5000/guess</div>
+</body>
+</html>

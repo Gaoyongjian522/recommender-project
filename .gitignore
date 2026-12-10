@@ -1,0 +1,28 @@
+# 虚拟环境与依赖
+.venv/
+venv/
+env/
+
+# Python 运行产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 大体积缓存模型与临时产物（原包中 206MB 相似度矩阵，可由 run_cf.py 重建）
+model/cf_results.pkl
+
+# 原始数据与中间数据（课程数据，体积大且含第三方数据集，README 说明获取方式）
+date/
+
+# 调试临时目录
+_work/
+output/_cleanup*.py
+output/_fix_html.py
+scripts/*.bak
+
+# IDE 与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}登录 - 猜你喜欢{% endblock %}
+{% block content %}
+
+<!-- ============ 主视觉 ============ -->
+<div class="hero">
+  <div class="hero-in">
+    <span class="pill">推荐系统 · 04 相似商品（协同过滤）</span>
+    <div class="hero-title" style="margin-top:12px">个性化「猜你喜欢」推荐流</div>
+    <div class="hero-sub">
+      UserCF 邻居召回 → ItemCF 相似延伸 → 流行度衰减精排 → 类目打散。
+      点击商品可进入详情页查看相似商品，并在推荐流中<b style="color:var(--ok)">实时插入</b>。
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#accounts">选择演示账号登录 →</a>
+      <a class="btn" href="/">先看样本入口</a>
+      <a class="btn" href="/docs/技术设计文档.html" target="_blank" rel="noopener">技术设计文档 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 作业功能要求对照 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">功能要求对照</div>
+    <div class="card-sub">作业「二、功能要求回顾」4 项</div>
+  </div>
+  <div class="reqs">
+    <div class="req">
+      <span class="req-no">1</span>
+      <div class="req-b">
+        <div class="req-t">至少 3 个用户账号登录，各自看到不同推荐</div>
+        <div class="req-d">本页三个账号绑定数据集中 3 位真实客户，推荐流互不相同</div>
+      </div>
+    </div>
+    <div class="req">
+      <span class="req-no">2</span>
+      <div class="req-b">
+        <div class="req-t">「猜你喜欢」展示该用户的个性化推荐</div>
+        <div class="req-d"><code class="mono">GET /api/feed</code> 按 session 中的 CustomerID 召回</div>
+      </div>
+    </div>
+    <div class="req">
+      <span class="req-no">3</span>
+      <div class="req-b">
+        <div class="req-t">点击商品进入详情页，展示相似商品推荐</div>
+        <div class="req-d"><code class="mono">/product/&lt;code&gt;</code> 基础版与惩罚版左右对照</div>
+      </div>
+    </div>
+    <div class="req">
+      <span class="req-no">4</span>
+      <div class="req-b">
+        <div class="req-t">点击过的商品的相似商品实时插入推荐流</div>
+        <div class="req-d"><code class="mono">GET /api/similar/&lt;code&gt;</code> + 前端插入，无需刷新</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 演示账号 ============ -->
+<div class="card" id="accounts">
+  <div class="card-head">
+    <div class="card-title">演示账号 · 一键登录</div>
+    <div class="card-sub">密码均为 <b>demo123</b>，各自绑定数据集中不同的真实客户</div>
+  </div>
+
+  {% if error %}<div class="err">⚠ {{ error }}</div>{% endif %}
+
+  <div class="accs">
+    {% for name, acc in accounts.items() %}
+    <form method="post" action="/login">
+      <input type="hidden" name="username" value="{{ name }}">
+      <input type="hidden" name="password" value="{{ acc.password }}">
+      <button type="submit" class="acc">
+        <div class="acc-top">
+          <span class="acc-av {{ ['a', 'b', 'c'][loop.index0] }}">{{ name[-1]|upper }}</span>
+          <div style="min-width:0">
+            <div class="acc-name">{{ acc.label }}</div>
+            <div class="acc-id">用户名 {{ name }} · CustomerID {{ acc.uid }}</div>
+          </div>
+        </div>
+        <div class="acc-rows">
+          <div><span class="k">密码</span>{{ acc.password }}</div>
+          <div><span class="k">画像</span>绑定该客户真实购买记录</div>
+        </div>
+        <div class="acc-go">一键登录进入「猜你喜欢」→</div>
+      </button>
+    </form>
+    {% endfor %}
+  </div>
+
+  <div class="hr"></div>
+  <div class="muted">
+    登录成功后 session 记录该账号绑定的 CustomerID，<code class="mono">/api/feed</code> 据此召回个性化结果，
+    因此三个账号看到的推荐流互不相同；未登录访问 <code class="mono">/guess</code> 会重定向回本页。
+  </div>
+</div>
+{% endblock %}

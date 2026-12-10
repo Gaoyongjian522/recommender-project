@@ -1,0 +1,293 @@
+{% extends "base.html" %}
+{% block title %}猜你喜欢 - 个性化推荐流{% endblock %}
+{% block content %}
+
+<!-- ============ 主视觉：当前用户 + 作业流程对照 ============ -->
+<div class="hero">
+  <div class="hero-in">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="acc-av a" style="width:48px;height:48px;border-radius:15px;font-size:17px">
+        {{ username[-1]|upper if username else 'U' }}
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div class="hero-title" style="font-size:24px;margin-bottom:4px">猜你喜欢</div>
+        <div class="hero-sub">
+          当前用户 <b>{{ username }}</b>（CustomerID <b>{{ uid }}</b>）·
+          已购 <b>{{ n_bought }}</b> 种商品 ·
+          链路：UserCF 邻居召回 + ItemCF 相似延伸 → 流行度衰减精排 → 类目打散 → 分页输出
+        </div>
+      </div>
+      <a class="btn" href="/logout">切换账号</a>
+    </div>
+
+    <!-- 作业「关键流程设计」5 条，逐条对应到页面实现 -->
+    <div class="section-title" style="margin:22px 0 11px">关键流程设计</div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-no">1</div>
+        <div class="flow-t">用户登录</div>
+        <div class="flow-d">鉴权后 session 绑定 CustomerID，三个账号各自独立</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-no">2</div>
+        <div class="flow-t">加载「猜你喜欢」</div>
+        <div class="flow-d"><code class="mono">GET /api/feed</code> 取本用户推荐列表</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-no">3</div>
+        <div class="flow-t">点商品进详情页</div>
+        <div class="flow-d"><code class="mono">/product/&lt;code&gt;</code> 请求相似商品</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-no">4</div>
+        <div class="flow-t">实时插入相似商品</div>
+        <div class="flow-d">点「看相似」→ 上报行为 + 拉相似商品 → 前端插入流顶部</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-no">5</div>
+        <div class="flow-t">下拉刷新</div>
+        <div class="flow-d">滚动到底自动 <code class="mono">?page=N</code> 分页续拉</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 推荐流 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">个性化推荐流</div>
+    <div class="card-sub">点卡片右上角「看相似」，相似商品会实时插入到流顶部</div>
+    <div class="card-tools">
+      <span class="pill pill-plain" id="stat-loaded">已加载 0 件</span>
+    </div>
+  </div>
+
+  <!-- 实时插入提示：使用后才出现 -->
+  <div id="insert-bar" class="insert-bar" style="display:none">
+    <span class="ico">✓</span>
+    <span id="insert-text"></span>
+  </div>
+
+  <!-- 推荐结果统计 -->
+  <div class="stats" style="margin-bottom:18px">
+    <div class="stat"><div class="k">推荐总量</div><div class="v" id="s-total">—</div></div>
+    <div class="stat"><div class="k">已加载页数</div><div class="v" id="s-page">0</div></div>
+    <div class="stat"><div class="k">本页条数</div><div class="v" id="s-size">—</div></div>
+    <div class="stat"><div class="k">实时插入</div><div class="v" id="s-ins">0 <small>件</small></div></div>
+  </div>
+
+  <div class="pgrid" id="feed"></div>
+  <div class="loader" id="loader"><span class="spin"></span>加载中…</div>
+</div>
+
+<script>
+/* ==========================================================================
+   猜你喜欢 · 前端逻辑
+   1) 分页拉取   /api/feed?page=N        滚动到底自动续拉
+   2) 实时插入   点「看相似」→ POST /api/behavior 上报 + GET /api/similar/<code>
+                 相似商品卡片直接 prepend 到流顶部，并做去重
+   （采用前端插入方案：无需后端推送/轮询，用户点击后立刻可见）
+   ========================================================================== */
+
+/* 品类 → 图标 + 底色 + 主色（数据里没有商品图，用品类色块建立视觉区分） */
+const CAT = {
+  '家居装饰': ['🏠', '#eef0ff', '#3730a3'],
+  '装饰品':   ['✨', '#f6eeff', '#6d28d9'],
+  '生活用品': ['🧺', '#e8f6f4', '#0f766e'],
+  '厨房用品': ['🍽️', '#fdf2e3', '#b45309'],
+  '派对用品': ['🎉', '#fdeef6', '#be185d'],
+  '收纳用品': ['📦', '#e8f4fb', '#0369a1'],
+  '手工用品': ['🎨', '#fdeef2', '#be123c'],
+  '购物袋':   ['🛍️', '#e9f8f0', '#047857'],
+  '饰品':     ['💍', '#fbf0ff', '#a21caf'],
+  '园艺用品': ['🌿', '#eef8e8', '#4d7c0f'],
+  '玩具':     ['🧸', '#fef3e8', '#c2410c'],
+  '宠物用品': ['🐾', '#f2f8e8', '#65a30d'],
+  '文具用品': ['✏️', '#eaf5fd', '#0284c7'],
+  '办公用品': ['🗂️', '#eef1f6', '#475569'],
+  '家具':     ['🪑', '#f3efe9', '#78350f'],
+  '配饰':     ['🕶️', '#f0eefb', '#4338ca'],
+};
+const CAT_FALLBACK = ['🏷️', '#f1f3f8', '#475569'];
+
+let page = 0, hasMore = true, loading = false, loadedCount = 0, insertCount = 0;
+
+const feedEl  = document.getElementById('feed');
+const loaderEl = document.getElementById('loader');
+const busyEl  = document.getElementById('busy');
+const barEl   = document.getElementById('insert-bar');
+const barText = document.getElementById('insert-text');
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;   // textContent：商品名含引号也不会破结构
+  return n;
+};
+
+/* ---------- 组装一张商品卡片 ---------- */
+function makeCard(item, inserted) {
+  const [icon, tint, ink] = CAT[item.category] || CAT_FALLBACK;
+
+  const card = el('div', 'pcard' + (inserted ? ' is-new' : ''));
+  card.dataset.code = item.code;
+
+  const thumb = el('div', 'pthumb');
+  if (item.img) {
+    // 有实物图：白底铺满；无图时退回类目 emoji 色块
+    thumb.classList.add('has-img');
+    const im = el('img', 'pthumb-img');
+    im.src = item.img;
+    im.alt = item.name_cn || item.code;
+    im.loading = 'lazy';
+    im.decoding = 'async';
+    im.onerror = () => {                       // 图片缺失时自动退回色块，不留白
+      thumb.classList.remove('has-img');
+      im.remove();
+      thumb.style.background = tint;
+      thumb.style.color = ink;
+      thumb.insertBefore(el('span', null, icon), thumb.firstChild);
+    };
+    thumb.appendChild(im);
+  } else {
+    thumb.style.background = tint;
+    thumb.style.color = ink;
+    thumb.appendChild(el('span', null, icon));
+  }
+
+  const code = el('span', 'code mono', item.code);
+  thumb.appendChild(code);
+
+  if (inserted) {
+    thumb.appendChild(el('span', 'new-badge', '实时插入'));
+  } else if (item.buyers >= 300) {
+    thumb.appendChild(el('span', 'crown', '🔥 热销'));
+  }
+  card.appendChild(thumb);
+
+  const body = el('div', 'pbody');
+  const name = el('a', 'pname', item.name_cn);
+  name.href = '/product/' + encodeURIComponent(item.code);
+  name.title = item.desc_en || '';
+  body.appendChild(name);
+
+  const meta = el('div', 'pmeta');
+  const catChip = el('span', 'pill', item.category);
+  catChip.style.background = tint;
+  catChip.style.color = ink;
+  meta.appendChild(catChip);
+  meta.appendChild(el('span', 'buyers', (item.buyers || 0) + ' 人购买'));
+  body.appendChild(meta);
+  card.appendChild(body);
+
+  const foot = el('div', 'pfoot');
+  if (inserted && item.score != null) {
+    foot.appendChild(el('span', 'reason', '相似度 ' + Number(item.score).toFixed(3)));
+  } else {
+    foot.appendChild(el('span', 'reason', item.reason || '猜你喜欢'));
+  }
+
+  const btn = el('button', 'btn btn-sm', '看相似');
+  btn.style.marginLeft = 'auto';
+  btn.dataset.similar = item.code;
+  foot.appendChild(btn);
+  card.appendChild(foot);
+
+  return card;
+}
+
+/* ---------- 分页拉取 ---------- */
+async function loadPage() {
+  if (loading || !hasMore) return;
+  loading = true;
+  busyEl.classList.add('on');
+  loaderEl.innerHTML = '<span class="spin"></span>加载中…';
+  try {
+    const resp = await fetch('/api/feed?page=' + (page + 1));
+    const body = await resp.json();
+    if (body.code !== 0) throw new Error(body.message || '接口返回异常');
+    const d = body.data;
+    page = d.page;
+    hasMore = d.has_more;
+    d.items.forEach(it => feedEl.appendChild(makeCard(it, false)));
+    loadedCount += d.items.length;
+
+    document.getElementById('s-total').textContent = d.total;
+    document.getElementById('s-page').textContent = page;
+    document.getElementById('s-size').textContent = d.page_size;
+    document.getElementById('stat-loaded').textContent = '已加载 ' + loadedCount + ' 件';
+
+    loaderEl.textContent = hasMore
+      ? '↓ 继续下拉自动加载（已加载 ' + page + ' 页 / 共 ' + d.total + ' 件）'
+      : '✓ 已全部加载完（共 ' + d.total + ' 件）';
+  } catch (e) {
+    loaderEl.textContent = '加载失败：' + e.message;
+    hasMore = false;
+  } finally {
+    loading = false;
+    busyEl.classList.remove('on');
+  }
+}
+
+/* ---------- 实时插入：点击「看相似」 ---------- */
+feedEl.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-similar]');
+  if (!btn) return;
+  const code = btn.dataset.similar;
+  btn.disabled = true;
+  btn.textContent = '拉取中…';
+
+  // 1) 行为上报（行为采集服务）
+  fetch('/api/behavior', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: 'click_similar', stock_code: code, source: 'guess'})
+  }).catch(() => {});
+
+  // 2) 拉该商品的相似商品
+  let items = [];
+  try {
+    const resp = await fetch('/api/similar/' + encodeURIComponent(code) + '?top_n=3');
+    const body = await resp.json();
+    items = (body.data && body.data.items) || [];
+  } catch (err) {
+    btn.textContent = '重试';
+    btn.disabled = false;
+    return;
+  }
+
+  // 3) 前端插入流顶部，已在流中的不重复插入
+  const exist = new Set([...feedEl.querySelectorAll('.pcard')].map(r => r.dataset.code));
+  let n = 0;
+  items.slice().reverse().forEach(it => {
+    if (exist.has(it.code)) return;
+    feedEl.prepend(makeCard(it, true));
+    n++;
+  });
+  loadedCount += n;
+  insertCount += n;
+
+  document.getElementById('s-ins').innerHTML = insertCount + ' <small>件</small>';
+  document.getElementById('stat-loaded').textContent = '已加载 ' + loadedCount + ' 件';
+
+  barText.textContent = '已实时插入 ' + n + ' 件相似商品（前端插入方案，无需刷新页面；点击行为已上报）';
+  if (n === 0) barText.textContent = '该商品的相似商品均已在推荐流中，未重复插入（点击行为已上报）';
+  barEl.style.display = 'flex';
+
+  btn.textContent = '已插入';
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* ---------- 首屏 + 滚动到底自动续拉 ---------- */
+loadPage();
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 260) loadPage();
+    ticking = false;
+  });
+});
+</script>
+{% endblock %}

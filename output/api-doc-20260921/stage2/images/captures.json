@@ -1,0 +1,377 @@
+[
+  {
+    "id": "T1",
+    "title": "健康检查",
+    "expect": "HTTP 200 且 code=0",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/health",
+    "request_headers": {},
+    "request_body": null,
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:04 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "21ed168953b74aab"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "service": "recommender-api",
+        "status": "UP",
+        "uptime_seconds": 7.2,
+        "version": "1.0.0"
+      },
+      "message": "success",
+      "request_id": "21ed168953b74aab",
+      "server_time": "2026-09-21T17:48:04+08:00"
+    },
+    "elapsed_ms": 10.3,
+    "result": "PASS"
+  },
+  {
+    "id": "T2",
+    "title": "获取 RSA 公钥",
+    "expect": "HTTP 200 且返回 key_id 与 PEM 公钥",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/security/public-key",
+    "request_headers": {},
+    "request_body": null,
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:04 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "5f8dd6da19544031"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "algorithm": "RSA-OAEP-SHA256",
+        "created_at": "2026-09-21T17:47:59+08:00",
+        "expires_at": "2026-09-22T17:47:59+08:00",
+        "key_bits": 2048,
+        "key_id": "rsa-1f27e11a998e",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApz/5iAxOZMZ59ufKWZJb\nf7nv/+R4HlKIHh10hWA0IsCsjle4I5R/xONBj2njgJHq1UWnsgS1JEDyDLGbP7Wk\nsLmHkvRdo0m+KjRBt8pUc1s13DPPAxh2apwQaa6QhQfaRA4SKWlJQiVC7dZ6vi9p\nhgnP5pLjCNPNXeUzeXULBKZdGCp39+np5yYkfvhrJAm77g+Tri/gTgkOwPH+MGLF\nr1mWVGQwlByHg5wFd9pqZ1UGzr1lMopLvim95eSuErhf1O0EWBKDE73fXJoOkYra\ncf26HmGRgK5cqdTYPk575sLJ9matVXNJa4a//qXvQ1WbsWq2AXPzb/rQIhlHzbyp\nZwIDAQAB\n-----END PUBLIC KEY-----\n"
+      },
+      "message": "success",
+      "request_id": "5f8dd6da19544031",
+      "server_time": "2026-09-21T17:48:04+08:00"
+    },
+    "elapsed_ms": 8.7,
+    "result": "PASS"
+  },
+  {
+    "id": "T3",
+    "title": "注册（密码混合加密上送）",
+    "expect": "HTTP 201 且 code=0，返回 user_id",
+    "method": "POST",
+    "url": "http://127.0.0.1:5001/api/v1/auth/register",
+    "request_headers": {},
+    "request_body": {
+      "username": "dev_tester01",
+      "enc_key": "eocZ9S5m6hioDSdpNn0mfzaONGWblz1iSK+GsU3ssRsGNEmk+48k+Z2Xx2IYta5NNqFmfhgAMlsc1aGcvzl47cvUosHfqaomaYgFCJ4yiohYtgGfwm/RSirFszpFSPnV+M7HBl4wL879FyPglHnSNHO5o7e5ZnNgjej0OmGz3HPXvmlQnPfXE01IzK3RhgvwghudG1kLjQSwwElwLXb99vWGSGaP/KrOr56cYW4UCzjS+efSegzUS3blydBxhmXEzdSoCJyZYTyKv9R+3GKAzNDDZERpdb91aFICYoSzX9WMJUszMFqk0lUf0Thn12YSPcspIsiyFGAojtucH1fkWg==",
+      "nonce": "XZfEDW35q3velfMP",
+      "password_cipher": "aqTXTd/DU6Jo5n8122LMd6iNo+MpFA90xymnDhg=",
+      "key_id": "rsa-1f27e11a998e"
+    },
+    "http_status": 201,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "ecb1954a2be8471a"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "created_at": "2026-09-21T17:48:05+08:00",
+        "user_id": 9984085110,
+        "username": "dev_tester01"
+      },
+      "message": "register success",
+      "request_id": "ecb1954a2be8471a",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 306.1,
+    "result": "PASS"
+  },
+  {
+    "id": "T4",
+    "title": "重复注册（同名冲突）",
+    "expect": "HTTP 409 且 code=40010",
+    "method": "POST",
+    "url": "http://127.0.0.1:5001/api/v1/auth/register",
+    "request_headers": {},
+    "request_body": {
+      "username": "dev_tester01",
+      "enc_key": "navayblhK02LadxS9PpOYSQTb1SuMN2r4Zn8jsiaL9KquHQ+GQlVp6yAQoO2OQaSFdxfaAfQv3Qjhlf+7YAKR4z/Y6O1x1yraVdROxKxeNDJ3RgnFdfWHY9DS5OVUt/JV6M5wX5vICjFlkRj9XO9pQWBR5ol9h5tnMKS0QKK0l5FrWmC6P1I5F7lTnow49h7540v+EEi3qtQu3aSZrRDxw5IxnUGItC099WeGVGOswIV1RmxivwUcULH0rwNsOnYLzXsR5vEG7wiELuA+BBjGmyQPpZ5aALAEz4yQoxckuFby3+ARtt7HtoKFF+9ri5dXr1xo7FXsWUsEJIGqrq/AA==",
+      "nonce": "4ZC2mjFnRTXy34zP",
+      "password_cipher": "oBxyc29143msAT/F+ymkh/90WnPyGBrsvz5D5Xo=",
+      "key_id": "rsa-1f27e11a998e"
+    },
+    "http_status": 409,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "f7292f46fdde4a1c"
+    },
+    "response_json": {
+      "code": 40010,
+      "data": null,
+      "message": "用户名已存在：dev_tester01",
+      "request_id": "f7292f46fdde4a1c",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 33.9,
+    "result": "PASS"
+  },
+  {
+    "id": "T5",
+    "title": "登录：密码错误",
+    "expect": "HTTP 401 且 code=40011（不区分用户名/密码错误，防枚举）",
+    "method": "POST",
+    "url": "http://127.0.0.1:5001/api/v1/auth/login",
+    "request_headers": {},
+    "request_body": {
+      "username": "dev_tester01",
+      "enc_key": "cGbUgAvymIilOwfsuWHvp3LSOxnsvI06Qb39Q4zcqrmtN76laU2byxfY0BRpUBvJ8NDmwZgFkfxzqafaJ1Enu9VjXI5iOou9lBZ2URUZrRUcwjMkGmDufePssackhVvMA4k3NMi7Ufo7HsYJy4BEdx3srJG3XSXGOO3M6eui35VPkfZNcC9hVd436Upxid91I3lkL/ClhdNELh/It89Z2cKT/jBbkiL4xxX2CdTMGVEwKrWNIXGuiI7eb3acJxPwmapH1e3A1pGyEEnlkY/JjTdr68U5UOIuChj2oEB211wFMSaKPovzxoLkufRLVwbv4LtNnsjpRVUXEQn/ZDn5CQ==",
+      "nonce": "Uezd0dViDlelx9bL",
+      "password_cipher": "8bZv7ClJPDjC99obiLZltcquqrvpwbRrDR3CDXc=",
+      "key_id": "rsa-1f27e11a998e"
+    },
+    "http_status": 401,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "761fe5a80d7c4a2f"
+    },
+    "response_json": {
+      "code": 40011,
+      "data": null,
+      "message": "用户名或密码错误",
+      "request_id": "761fe5a80d7c4a2f",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 233.2,
+    "result": "PASS"
+  },
+  {
+    "id": "T6",
+    "title": "登录成功（签发 Bearer Token）",
+    "expect": "HTTP 200 且返回 token / expires_in=7200",
+    "method": "POST",
+    "url": "http://127.0.0.1:5001/api/v1/auth/login",
+    "request_headers": {},
+    "request_body": {
+      "username": "dev_tester01",
+      "enc_key": "CqS1yUKuxIolJb5AQUwhfayPoXWXwNWYjkXkwEc/SXm61izKRBvSs+wYqg5Kqo+BcodrXySmQyCW+TyIL0mFZbvCk44dGIh7Qlpvs3rLldBlbXnEj+5+G8k84mtFMt7hhXr1dYJkedISLUU7G7npaPBtaMEhpg2zvAx/SbOa3yBUPzFU8n3sq633bIEckN2BCtMoDx2M20iLzsb4bD2kdJu++975O1NcrxxB/pCYzNnStuL9X2xVAY1/SJShcj7oz0UDbepM+2b9S/jR8ikiUqK1a/Fn3UnkjEEQOZqkSxZFXXnk/70mAmZ2qG/C2AwrDlmtUv3E/wESc2iMwPiqgQ==",
+      "nonce": "PhZni+TMd7E8wSwT",
+      "password_cipher": "Dfov2rLjETBqiATW5gIxSDOcp9Iue6qKW6t2b1E=",
+      "key_id": "rsa-1f27e11a998e"
+    },
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "d86fc8dbd7234d08"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "expires_in": 7200,
+        "token": "eyJ1aWQiOjk5ODQwODUxMTAsInN1YiI6ImRldl90ZXN0ZXIwMSIsImlhdCI6MTc4OTk4NDA4NSwiZXhwIjoxNzg5OTkxMjg1fQ==.JFenZAUwK425mZs3rxpGLByYFJcIHqPfOasT0x-kGFI=",
+        "token_type": "Bearer",
+        "user_id": 9984085110,
+        "username": "dev_tester01"
+      },
+      "message": "login success",
+      "request_id": "d86fc8dbd7234d08",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 235.4,
+    "result": "PASS"
+  },
+  {
+    "id": "T7",
+    "title": "相似商品推荐（带 Token）",
+    "expect": "HTTP 200 且 code=0，items 非空",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/products/22679/similar?top_n=5&algo=cosine",
+    "request_headers": {
+      "Authorization": "Bearer eyJ1aWQiOjk5ODQwO***"
+    },
+    "request_body": null,
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "ccddb76eea7a4bfd"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "algorithm": "cosine",
+        "count": 5,
+        "items": [
+          {
+            "category": "家居装饰",
+            "description_en": "FRENCH BLUE METAL DOOR SIGN 7",
+            "name_cn": "法国蓝色金属门牌7号",
+            "similarity": 0.9247,
+            "stock_code": "22682"
+          },
+          {
+            "category": "家居装饰",
+            "description_en": "FRENCH BLUE METAL DOOR SIGN 2",
+            "name_cn": "法国蓝色金属门牌2号",
+            "similarity": 0.8858,
+            "stock_code": "22677"
+          },
+          {
+            "category": "未标注",
+            "description_en": "22683",
+            "name_cn": "商品 22683",
+            "similarity": 0.8704,
+            "stock_code": "22683"
+          },
+          {
+            "category": "未标注",
+            "description_en": "22685",
+            "name_cn": "商品 22685",
+            "similarity": 0.8554,
+            "stock_code": "22685"
+          },
+          {
+            "category": "家居装饰",
+            "description_en": "FRENCH BLUE METAL DOOR SIGN 1",
+            "name_cn": "法式蓝色金属门牌1号",
+            "similarity": 0.8538,
+            "stock_code": "22676"
+          }
+        ],
+        "name_cn": "法国蓝色金属门牌4",
+        "stock_code": "22679"
+      },
+      "message": "success",
+      "request_id": "ccddb76eea7a4bfd",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 12.2,
+    "result": "PASS"
+  },
+  {
+    "id": "T8",
+    "title": "相似用户推荐（未携带 Token）",
+    "expect": "HTTP 401 且 code=40101",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/users/16272/similar-users?top_n=5",
+    "request_headers": {},
+    "request_body": null,
+    "http_status": 401,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "c3def4c728f2456c"
+    },
+    "response_json": {
+      "code": 40101,
+      "data": null,
+      "message": "缺少访问凭证，请先登录并在 Authorization 头携带 Bearer Token",
+      "request_id": "c3def4c728f2456c",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 6.7,
+    "result": "PASS"
+  },
+  {
+    "id": "T9",
+    "title": "相似用户推荐（带 Token）",
+    "expect": "HTTP 200 且 code=0，users 非空",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/users/16272/similar-users?top_n=3",
+    "request_headers": {
+      "Authorization": "Bearer eyJ1aWQiOjk5ODQwO***"
+    },
+    "request_body": null,
+    "http_status": 200,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "63dea245525741a8"
+    },
+    "response_json": {
+      "code": 0,
+      "data": {
+        "count": 3,
+        "customer_id": 16272,
+        "users": [
+          {
+            "common_items": [
+              "20711",
+              "20712",
+              "21929",
+              "21931",
+              "22386"
+            ],
+            "common_items_count": 9,
+            "customer_id": 13070,
+            "similarity": 0.6
+          },
+          {
+            "common_items": [
+              "20711",
+              "21928",
+              "21929",
+              "21931",
+              "22386"
+            ],
+            "common_items_count": 8,
+            "customer_id": 12990,
+            "similarity": 0.5657
+          },
+          {
+            "common_items": [
+              "20711",
+              "20712",
+              "20713",
+              "20717",
+              "20718"
+            ],
+            "common_items_count": 15,
+            "customer_id": 15032,
+            "similarity": 0.5571
+          }
+        ]
+      },
+      "message": "success",
+      "request_id": "63dea245525741a8",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 7.4,
+    "result": "PASS"
+  },
+  {
+    "id": "T10",
+    "title": "top_n 越界（参数校验）",
+    "expect": "HTTP 400 且 code=40002",
+    "method": "GET",
+    "url": "http://127.0.0.1:5001/api/v1/products/22679/similar?top_n=99",
+    "request_headers": {
+      "Authorization": "Bearer eyJ1aWQiOjk5ODQwO***"
+    },
+    "request_body": null,
+    "http_status": 400,
+    "response_headers": {
+      "Date": "Mon, 21 Sep 2026 09:48:05 GMT",
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Request-Id": "6f82bab54e4742d9"
+    },
+    "response_json": {
+      "code": 40002,
+      "data": null,
+      "message": "top_n 取值越界：应在 1~20 之间",
+      "request_id": "6f82bab54e4742d9",
+      "server_time": "2026-09-21T17:48:05+08:00"
+    },
+    "elapsed_ms": 6.8,
+    "result": "PASS"
+  }
+]

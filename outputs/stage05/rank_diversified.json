@@ -1,0 +1,111 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "user_id": 12356,
+    "top_n": 10,
+    "candidate_size": 94,
+    "recall_source": "六路融合召回集（uservec/itemcf/sim/usercf/trend/hot，final_k=100）",
+    "rank_model": "LightGBM 三种子集成（14 维特征，留出 AUC 0.749）",
+    "diversify": true,
+    "algorithm": "SWD 滑窗类目约束贪心重排",
+    "params": {
+      "max_same": 2,
+      "window": 5,
+      "max_per_window": 2,
+      "lambda_div": 0.7
+    },
+    "items": [
+      {
+        "rank": 1,
+        "item_id": "22113",
+        "name_cn": "灰色心形热水袋",
+        "category": "生活用品",
+        "score": 0.328398
+      },
+      {
+        "rank": 2,
+        "item_id": "22635",
+        "name_cn": "儿童洋娃娃女孩早餐套装",
+        "category": "厨房用品",
+        "score": 0.224767
+      },
+      {
+        "rank": 3,
+        "item_id": "22750",
+        "name_cn": "圣诞格子布心形",
+        "category": "装饰品",
+        "score": 0.198327
+      },
+      {
+        "rank": 4,
+        "item_id": "85123A",
+        "name_cn": "白色悬挂心形茶烛台",
+        "category": "家居装饰",
+        "score": 0.187594
+      },
+      {
+        "rank": 5,
+        "item_id": "22197",
+        "name_cn": "小号爆米花桶",
+        "category": "派对用品",
+        "score": 0.072087
+      },
+      {
+        "rank": 6,
+        "item_id": "22725",
+        "name_cn": "电木巧克力色闹钟",
+        "category": "生活用品",
+        "score": 0.250115
+      },
+      {
+        "rank": 7,
+        "item_id": "21231",
+        "name_cn": "甜心陶瓷首饰盒",
+        "category": "收纳用品",
+        "score": 0.068648
+      },
+      {
+        "rank": 8,
+        "item_id": "22634",
+        "name_cn": "儿童太空男孩早餐套装",
+        "category": "厨房用品",
+        "score": 0.193582
+      },
+      {
+        "rank": 9,
+        "item_id": "21181",
+        "name_cn": "请一次一人金属标志",
+        "category": "家居装饰",
+        "score": 0.166516
+      },
+      {
+        "rank": 10,
+        "item_id": "20718",
+        "name_cn": "红色复古波点购物袋",
+        "category": "购物袋",
+        "score": 0.066469
+      }
+    ],
+    "stats": {
+      "category_seq": [
+        "生活用品",
+        "厨房用品",
+        "装饰品",
+        "家居装饰",
+        "派对用品",
+        "生活用品",
+        "收纳用品",
+        "厨房用品",
+        "家居装饰",
+        "购物袋"
+      ],
+      "max_consecutive_same": 1,
+      "category_count": 7,
+      "avg_score": 0.17565,
+      "score_sum": 1.756503
+    }
+  },
+  "request_id": "d184f184ea4240b6",
+  "server_time": "2026-09-22T17:03:48+08:00"
+}

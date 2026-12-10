@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相似商品推荐演示 · 基于 CBOW / Skip-gram 商品向量</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+        background: #F4F6F9; color: #1F2937; line-height: 1.6;
+        padding: 0 0 36px;
+    }
+    header {
+        background: linear-gradient(120deg, #17375E 0%, #2F6FBF 100%);
+        color: #fff; padding: 22px 40px; box-shadow: 0 2px 10px rgba(23,55,94,.18);
+    }
+    header h1 { font-size: 22px; font-weight: 600; letter-spacing: .5px; }
+    header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+    main { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+
+    .panel {
+        background: #fff; border-radius: 10px; padding: 18px 22px;
+        margin-top: 22px; box-shadow: 0 1px 4px rgba(16,24,40,.08);
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .panel label { font-size: 13px; color: #4B5563; font-weight: 600; }
+    select {
+        font-family: inherit; font-size: 13px; padding: 7px 10px;
+        border: 1px solid #D5DCE4; border-radius: 6px; background: #fff;
+        max-width: 620px; min-width: 320px; color: #1F2937;
+    }
+    button {
+        font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+        background: #2F6FBF; color: #fff; border: none; border-radius: 6px;
+        padding: 8px 20px;
+    }
+    .hint { font-size: 12px; color: #8A94A6; margin-left: auto; }
+
+    .source {
+        background: #fff; border-left: 4px solid #2F6FBF; border-radius: 8px;
+        padding: 14px 20px; margin-top: 16px;
+        box-shadow: 0 1px 4px rgba(16,24,40,.08);
+        display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap;
+    }
+    .source .name { font-size: 19px; font-weight: 700; color: #17375E; }
+    .source .meta { font-size: 12px; color: #6B7280; }
+    .source .meta b { color: #374151; font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+        background: #fff; border-radius: 10px; overflow: hidden;
+        box-shadow: 0 1px 4px rgba(16,24,40,.08);
+    }
+    .card h2 {
+        font-size: 15px; font-weight: 600; padding: 13px 20px; color: #fff;
+    }
+    .card.cbow h2 { background: #2F6FBF; }
+    .card.sg   h2 { background: #E8873A; }
+    .card h2 span { font-size: 12px; font-weight: 400; opacity: .88; float: right; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+        font-size: 12px; color: #6B7280; font-weight: 600; text-align: left;
+        padding: 9px 14px; background: #FAFBFC; border-bottom: 1px solid #EDEFF2;
+    }
+    td { font-size: 13px; padding: 9px 14px; border-bottom: 1px solid #F1F3F6; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #F7FAFF; }
+
+    .rank {
+        display: inline-block; width: 21px; height: 21px; line-height: 21px; text-align: center;
+        border-radius: 50%; font-size: 11px; font-weight: 700; color: #6B7280; background: #EEF1F5;
+    }
+    tr:nth-child(1) .rank { background: #E4564B; color: #fff; }
+    tr:nth-child(2) .rank { background: #F08C3A; color: #fff; }
+    tr:nth-child(3) .rank { background: #F2B544; color: #fff; }
+
+    .pname { color: #1F2937; font-weight: 500; }
+    .code { color: #9AA3AF; font-size: 12px; font-family: Consolas, Menlo, monospace; }
+    .score {
+        font-family: Consolas, Menlo, monospace; font-weight: 700; font-size: 13px;
+        min-width: 62px; display: inline-block;
+    }
+    .bar {
+        display: block; height: 3px; border-radius: 2px; margin-top: 3px; background: #2F6FBF;
+    }
+    .card.sg .bar { background: #E8873A; }
+    .cat { font-size: 12px; color: #6B7280; }
+    tr.same .cat { color: #15803D; font-weight: 600; }
+    .sameTag {
+        display: inline-block; font-size: 10px; background: #E8F6EE; color: #15803D;
+        border: 1px solid #B9E3C8; border-radius: 3px; padding: 0 4px; margin-left: 6px;
+    }
+    .enTag {
+        display: inline-block; font-size: 10px; background: #FFF6E5; color: #B4700A;
+        border: 1px solid #F2D9A8; border-radius: 3px; padding: 0 4px; margin-left: 6px;
+        font-weight: 400;
+    }
+
+    footer {
+        max-width: 1320px; margin: 26px auto 0; padding: 0 28px;
+        font-size: 12px; color: #8A94A6; line-height: 1.9;
+    }
+    footer b { color: #4B5563; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>相似商品推荐演示</h1>
+    <p>电商商品推荐系统 · 阶段二 —— 基于 Word2Vec（CBOW / Skip-gram）的商品向量召回</p>
+</header>
+
+<main>
+    <!-- 查询区 -->
+    <form class="panel" method="get" action="/">
+        <label for="code">选择商品：</label>
+        <select id="code" name="code">
+            {% for it in items %}
+            <option value="{{ it.code }}" {% if it.code == source.code %}selected{% endif %}>
+                {{ it.name }}（{{ it.code }}）
+            </option>
+            {% endfor %}
+        </select>
+        <label for="topn">推荐数量：</label>
+        <select id="topn" name="topn">
+            {% for n in [5, 10, 15, 20] %}
+            <option value="{{ n }}" {% if n == topn %}selected{% endif %}>Top-{{ n }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">查询相似商品</button>
+        <span class="hint">相似度 = 商品向量余弦值，越接近 1 表示越相似</span>
+    </form>
+
+    <!-- 当前商品信息 -->
+    <div class="source">
+        <span class="name">{{ source.name }}{% if not source.has_cn %}<span class="enTag">英文原名</span>{% endif %}</span>
+        <span class="meta">商品编码 <b>{{ source.code }}</b></span>
+        <span class="meta">所属品类 <b>{{ source.category }}</b></span>
+        <span class="meta">语料中出现 <b>{{ source.freq }}</b> 次</span>
+    </div>
+
+    <!-- 左右对比：CBOW 与 Skip-gram -->
+    <div class="grid">
+        {% for tag in ['cbow', 'sg'] %}
+        <div class="card {{ tag }}">
+            <h2>{{ model_labels[tag] }} 模型推荐结果
+                <span>相似度由高到低 Top-{{ results[tag]|length }}</span>
+            </h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:52px">排名</th>
+                        <th>商品名称</th>
+                        <th style="width:96px">相似度分数</th>
+                        <th style="width:130px">所属品类</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in results[tag] %}
+                    <tr class="{% if r.same %}same{% endif %}">
+                        <td><span class="rank">{{ r.rank }}</span></td>
+                        <td>
+                            <div class="pname">{{ r.name }}{% if not r.has_cn %}<span class="enTag">英文原名</span>{% endif %}</div>
+                            <div class="code">{{ r.code }}</div>
+                        </td>
+                        <td>
+                            <span class="score" style="color: {% if r.score >= 0.7 %}#C0392B{% elif r.score >= 0.5 %}#D68910{% else %}#6B7280{% endif %}">
+                                {{ '%.4f'|format(r.score) }}
+                            </span>
+                            <span class="bar" style="width: {{ (r.score * 100)|round(0)|int }}%;"></span>
+                        </td>
+                        <td class="cat">
+                            {{ r.category }}
+                            {% if r.same %}<span class="sameTag">同类</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer>
+    <b>算法说明：</b>以「单个用户单天的购买序列」为句子、商品为词，分别用 CBOW 与 Skip-gram 两种架构训练 128 维商品向量，
+    负采样 10 个负例、窗口 5、词频下限 3，共训练 15 轮。<br>
+    <b>推荐逻辑：</b>对目标商品的向量，计算其与全部 {{ vocab_size }} 个有向量商品之间的余弦相似度，按分数降序取 Top-N。<br>
+    <b>绿色「同类」标签：</b>表示推荐结果与原商品属于同一商品品类，是判断推荐是否合理的直观依据。<br>
+    <b>橙色「英文原名」标签：</b>该商品未被商品主表收录（主表覆盖词表中约 93% 的商品），此处按交易表中的英文原名展示。
+</footer>
+
+</body>
+</html>

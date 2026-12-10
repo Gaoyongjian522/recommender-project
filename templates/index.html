@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}电商相似推荐系统 - 首页{% endblock %}
+{% block content %}
+
+<!-- ============ 主视觉 ============ -->
+<div class="hero">
+  <div class="hero-in">
+    <span class="pill">协同过滤 · Online Retail 数据集</span>
+    <div class="hero-title" style="margin-top:12px">详情页相似推荐</div>
+    <div class="hero-sub">
+      基于「用户-商品」二值交互矩阵的协同过滤：<b>UserCF</b> 计算相似用户，
+      <b>ItemCF</b> 计算相似商品，并给出基础余弦版与流行度惩罚优化版的左右对照。
+      点击下方卡片即可查看详情页。
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/login">进入「猜你喜欢」→</a>
+      <a class="btn" href="/docs/技术设计文档.html" target="_blank" rel="noopener">技术设计文档 ↗</a>
+      <a class="btn" href="/docs/flowchart.png" target="_blank" rel="noopener">系统流程图 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 数据规模 ============ -->
+<div class="stats" style="margin-bottom:18px">
+  <div class="stat"><div class="k">清洗后交易</div><div class="v">397,884 <small>条</small></div></div>
+  <div class="stat"><div class="k">独立用户</div><div class="v">4,338 <small>人</small></div></div>
+  <div class="stat"><div class="k">独立商品</div><div class="v">3,665 <small>件</small></div></div>
+  <div class="stat"><div class="k">演示账号</div><div class="v">3 <small>个</small></div></div>
+</div>
+
+<!-- ============ 系统模块划分 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">系统模块划分</div>
+    <div class="card-sub">作业「技术设计要求 1」5 个模块与代码的对应关系</div>
+  </div>
+  <div class="mods">
+    <div class="mod">
+      <div class="mod-top"><span class="req-no">1</span><span class="mod-t">用户服务</span></div>
+      <div class="mod-d">登录、鉴权；鉴权后由 session 绑定用户身份（CustomerID）</div>
+      <div class="mod-f mono">/login · /logout</div>
+    </div>
+    <div class="mod">
+      <div class="mod-top"><span class="req-no">2</span><span class="mod-t">推荐服务</span></div>
+      <div class="mod-d">多路召回 → 流行度衰减精排 → 类目打散 → 分页输出</div>
+      <div class="mod-f mono">GET /api/feed?page=N</div>
+    </div>
+    <div class="mod">
+      <div class="mod-top"><span class="req-no">3</span><span class="mod-t">商品服务</span></div>
+      <div class="mod-d">商品详情、相似商品查询（基础版 / 流行度惩罚版）</div>
+      <div class="mod-f mono">/product/&lt;code&gt; · /api/similar/&lt;code&gt;</div>
+    </div>
+    <div class="mod">
+      <div class="mod-top"><span class="req-no">4</span><span class="mod-t">行为采集服务</span></div>
+      <div class="mod-d">点击行为上报，按行追加写入 jsonl 日志</div>
+      <div class="mod-f mono">POST /api/behavior</div>
+    </div>
+    <div class="mod">
+      <div class="mod-top"><span class="req-no">5</span><span class="mod-t">前端页面</span></div>
+      <div class="mod-d">猜你喜欢、商品详情、用户详情；实时插入采用前端插入方案</div>
+      <div class="mod-f mono">templates/ · static/</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 样本用户入口 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">样本用户详情页 · 相似用户</div>
+    <div class="card-sub">UserCF：购买行为重合度越高，用户越相似</div>
+  </div>
+  <div class="entry-grid">
+    {% for u in user_samples %}
+    <a class="entry" href="/user/{{ u.uid }}">
+      <span class="pill">用户 {{ u.uid }}</span>
+      <h3>购买 {{ u['items'] }} 种商品 · 邻居均相似度 {{ '%.2f'|format(u.avg_sim) }}</h3>
+      <p>展示该用户的购买画像、Top 相似用户及其共同购买商品明细。</p>
+      <div class="meta">查看相似用户分析 →</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ============ 样本商品入口 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">样本商品详情页 · 相似商品</div>
+    <div class="card-sub">ItemCF：共现次数越多，商品越相似</div>
+  </div>
+  <div class="entry-grid">
+    {% for p in product_samples %}
+    <a class="entry" href="/product/{{ p.code }}">
+      {% if p.img %}<img class="entry-thumb" src="{{ p.img }}" alt="{{ p.name_cn }}" loading="lazy">{% endif %}
+      <span class="pill pill-ok">{{ p.category }}</span>
+      <h3>{{ p.name_cn }}</h3>
+      <p>{{ p.desc_en }}<br>{{ p.buyers }} 人购买</p>
+      <div class="meta">查看相似商品推荐 →</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

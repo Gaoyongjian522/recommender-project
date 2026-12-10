@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}电商相似推荐系统{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% set path = request.path %}
+{% set uname = session.get('username') %}
+
+<div class="busy" id="busy"><i></i></div>
+
+<!-- ============ 顶栏：品牌 / 导航 / 当前登录用户 ============ -->
+<nav class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">
+      <span class="brand-mark">🛒</span>
+      <span>电商推荐系统<span class="brand-sub">协同过滤 · Online Retail</span></span>
+    </a>
+    <div class="nav">
+      <a href="/" class="{{ 'on' if path == '/' else '' }}">首页</a>
+      <a href="/guess" class="{{ 'on' if path.startswith('/guess') else '' }}">猜你喜欢</a>
+      <a href="/docs/技术设计文档.html" target="_blank" rel="noopener">设计文档 ↗</a>
+      <span class="sep"></span>
+      {% if uname %}
+        <span class="user-chip" title="当前登录用户（session 绑定 CustomerID）">
+          <span class="av">{{ uname[-1]|upper }}</span>
+          <b>{{ uname }}</b>
+          <span style="opacity:.72">{{ session.get('uid') }}</span>
+        </span>
+        <a href="/logout" class="{{ 'on' if path.startswith('/logout') else '' }}">退出</a>
+      {% else %}
+        <a href="/login" class="{{ 'on' if path.startswith('/login') else '' }}">登录</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <span>【推荐系统】04_相似商品（协同过滤）</span>
+  <span>清洗后 397,884 条交易 · 4,338 用户 · 3,665 商品</span>
+  <span class="r">
+    <a href="/docs/技术设计文档.html" target="_blank" rel="noopener">技术设计文档</a>
+    &nbsp;·&nbsp;
+    <a href="/docs/flowchart.png" target="_blank" rel="noopener">系统流程图</a>
+  </span>
+</footer>
+</body>
+</html>

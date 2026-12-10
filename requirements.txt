@@ -1,0 +1,6 @@
+# 运行「猜你喜欢」Web 演示所需的最小依赖（不含训练/报告生成的库）
+flask>=2.3
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3

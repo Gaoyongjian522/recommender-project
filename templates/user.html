@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}用户 {{ user.uid }} 详情 - 相似用户{% endblock %}
+{% block content %}
+
+{% set sim_max = neighbors | map(attribute='sim') | max if neighbors else 1 %}
+
+<!-- ============ 主视觉 ============ -->
+<div class="hero">
+  <div class="hero-in" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+    <div class="acc-av a" style="width:52px;height:52px;border-radius:16px;font-size:17px">U</div>
+    <div style="flex:1;min-width:250px">
+      <div class="hero-title" style="font-size:23px;margin-bottom:4px">用户 {{ user.uid }} 的详情页</div>
+      <div class="hero-sub">
+        UserCF：购买行为重合度越高，用户越相似。下方为按余弦相似度排序的 Top 相似用户及其共同购买商品。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 购买画像 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">购买画像</div>
+    <div class="card-sub">数据来源：清洗后交易表 date/processed/clean_transactions.csv</div>
+  </div>
+
+  <div class="prof">
+    <div class="prof-item"><div class="k">购买商品种数</div><div class="v">{{ user.n_items }} <small>种</small></div></div>
+    <div class="prof-item"><div class="k">订单数</div><div class="v">{{ user.n_orders }} <small>单</small></div></div>
+    <div class="prof-item"><div class="k">累计消费</div><div class="v">£{{ '%.0f'|format(user.total_amount) }}</div></div>
+    <div class="prof-item">
+      <div class="k">类目偏好（按金额 Top3）</div>
+      <div class="v" style="font-size:14px;line-height:1.6">
+        {% for c, amt in user.top_cats %}<span class="pill" style="margin:2px 4px 2px 0">{{ c }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px">
+    <div class="muted" style="margin-bottom:9px">近期购买（部分）</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      {% for b in user.bought_preview %}
+      <span class="chip-pic" title="{{ b.desc_en }}">
+        {% if b.img %}<img src="{{ b.img }}" alt="">{% endif %}
+        <span class="txt">
+          <span class="n">{{ b.name_cn }}</span>
+          <span class="mono" style="font-size:10.5px;opacity:.6">{{ b.code }}</span>
+        </span>
+      </span>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ============ Top 相似用户 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">Top 相似用户（余弦相似度）</div>
+    <div class="card-sub">共同购买商品越多，用户越相似 · 条形长度为相对本列表最高值</div>
+  </div>
+
+  <div class="ugrid">
+    {% for n in neighbors %}
+    {% set cp = n.common_preview %}
+    <div class="ucard">
+      <div class="uhead">
+        <span class="uav {{ 'alt' if loop.index % 2 == 0 else '' }}">{{ loop.index }}</span>
+        <div style="flex:1;min-width:0">
+          <a class="uname" href="/user/{{ n.uid }}">用户 {{ n.uid }}</a>
+          <div class="usub">共同购买 {{ n.n_common }} 种商品</div>
+        </div>
+        <span class="bar-val">{{ '%.3f'|format(n.sim) }}</span>
+      </div>
+      <div class="bar"><i style="width: {{ (n.sim / sim_max * 100) | round(0) | int }}%"></i></div>
+      <div class="ucommon">
+        <b>共同购买（前 10）：</b>{{ cp[:6] | join('、') }}{% if cp | length > 6 %} 等 {{ cp | length }} 种{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

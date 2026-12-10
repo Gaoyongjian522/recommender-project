@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name_cn }} 详情 - 相似商品{% endblock %}
+{% block content %}
+
+{% set basic_codes = neighbors | map(attribute='code') | list %}
+{% set pen_codes = neighbors_pen | map(attribute='code') | list %}
+{# 条形图按本列表最大相似度归一化，避免固定倍数导致溢出被裁 #}
+{% set basic_max = neighbors | map(attribute='sim') | max %}
+{% set pen_max = neighbors_pen | map(attribute='sim') | max %}
+
+<!-- ============ 商品主卡 ============ -->
+<div class="card">
+  <div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
+    {% if p.img %}
+    <img class="pthumb-img" src="{{ p.img }}" alt="{{ p.name_cn }}"
+         style="position:static;width:132px;height:132px;border-radius:var(--r-md);border:1px solid var(--line);object-fit:cover;background:#fff">
+    {% else %}
+    <div class="pthumb" style="width:132px;height:132px;border-radius:var(--r-md);font-size:44px">📦</div>
+    {% endif %}
+    <div style="flex:1;min-width:280px">
+      <div class="hero-title" style="font-size:22px;margin-bottom:6px">{{ p.name_cn }}</div>
+      <div class="muted" style="margin-bottom:16px">
+        {{ p.desc_en }} · 编号 <span class="mono">{{ p.code }}</span>
+      </div>
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="stat"><div class="k">类目</div><div class="v" style="font-size:15px">{{ p.category }}</div></div>
+        <div class="stat"><div class="k">购买人数</div><div class="v">{{ p.buyers }} <small>人</small></div></div>
+        <div class="stat"><div class="k">累计销量</div><div class="v">{{ p.qty }} <small>件</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 相似商品：两版左右对照 ============ -->
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">相似商品推荐 · 两版对照</div>
+    <div class="card-sub">同一商品（{{ p.code }}）下，基础余弦版与流行度惩罚优化版的 Top-8 结果</div>
+  </div>
+  <div class="cmp-note" style="margin:-4px 0 14px">
+    优化版对高共现次数（热门组合）施加对数惩罚，抑制头部热门商品主导，提升推荐多样性；两栏并列便于看出差异。
+  </div>
+
+  <div class="cmp">
+    <!-- 基础版 -->
+    <div class="cmp-col basic">
+      <div class="cmp-head">
+        <span class="pill">基础版</span>
+        <span class="cmp-name">余弦相似度</span>
+      </div>
+      <div class="cmp-formula">w(i,j) = C(i,j) / √( |N(i)| · |N(j)| )</div>
+      <div class="rows">
+        {% for n in neighbors %}
+        <div class="row">
+          <div class="row-rank {{ 'top' if loop.index <= 3 }}">{{ loop.index }}</div>
+          {% if n.img %}<img class="row-thumb" src="{{ n.img }}" alt="" loading="lazy">{% endif %}
+          <div class="row-main">
+            <div class="row-head">
+              <a class="row-name" href="/product/{{ n.code }}">{{ n.name_cn }}</a>
+              <span class="pill pill-plain">{{ n.category }}</span>
+              {% if n.code not in pen_codes %}<span class="pill pill-warn">仅本版</span>{% endif %}
+            </div>
+            <div class="bar-wrap">
+              <div class="bar"><i style="width: {{ (n.sim / basic_max * 94) | round(0) | int }}%"></i></div>
+              <span class="bar-val">{{ '%.3f'|format(n.sim) }}</span>
+            </div>
+            <div class="row-note" style="margin-top:7px">
+              {{ n.buyers }} 人购买 · 与本品共同购买 {{ n.co_users }} 人
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 优化版 -->
+    <div class="cmp-col pen">
+      <div class="cmp-head">
+        <span class="pill pill-warn">优化版</span>
+        <span class="cmp-name">流行度惩罚</span>
+      </div>
+      <div class="cmp-formula">w(i,j) = C(i,j) / ( √( |N(i)| · |N(j)| ) · log(1 + C(i,j)) )</div>
+      <div class="rows">
+        {% for n in neighbors_pen %}
+        <div class="row">
+          <div class="row-rank warn {{ 'top' if loop.index <= 3 else '' }}">{{ loop.index }}</div>
+          {% if n.img %}<img class="row-thumb" src="{{ n.img }}" alt="" loading="lazy">{% endif %}
+          <div class="row-main">
+            <div class="row-head">
+              <a class="row-name" href="/product/{{ n.code }}">{{ n.name_cn }}</a>
+              <span class="pill pill-plain">{{ n.category }}</span>
+              {% if n.code not in basic_codes %}<span class="pill pill-ok">优化版新增</span>{% endif %}
+            </div>
+            <div class="bar-wrap">
+              <div class="bar warn"><i style="width: {{ (n.sim / pen_max * 94) | round(0) | int }}%"></i></div>
+              <span class="bar-val warn">{{ '%.3f'|format(n.sim) }}</span>
+            </div>
+            <div class="row-note" style="margin-top:7px">
+              {{ n.buyers }} 人购买 · 与本品共同购买 {{ n.co_users }} 人
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="hr"></div>
+  <div class="muted">
+    阅读方式：同一序号即同一名次。带「仅本版」的条目只出现在基础版里（因热门度惩罚被挤出优化版 Top-8），
+    带「优化版新增」的条目则是惩罚后新冒出来的长尾商品——这就是两版差异所在。
+  </div>
+</div>
+{% endblock %}

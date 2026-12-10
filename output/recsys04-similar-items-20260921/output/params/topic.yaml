@@ -1,0 +1,4 @@
+detected_doc_type: "课程作业技术实验报告"
+target_length: 3200
+target_tone: "客观严谨，数据驱动，第三人称"
+notes: "素材全部来自本机真实计算结果（model/analysis_stats.json、7 张系统截图、1 张流程图），Phase 2 Research 跳过"

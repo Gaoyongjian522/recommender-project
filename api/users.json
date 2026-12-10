@@ -1,0 +1,8 @@
+{
+  "dev_tester01": {
+    "user_id": 9984085110,
+    "salt": "8fbe644d7d950691e11a2c221b31ebf4",
+    "password_hash": "a66d06f8e243c69cbd0f6391a6f486bb9a496bd4fe3a89a17ec3d87ea3a03a09",
+    "created_at": "2026-09-21T17:48:05+08:00"
+  }
+}

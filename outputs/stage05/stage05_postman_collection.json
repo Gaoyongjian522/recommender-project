@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "推荐排序与打散 · 阶段05",
+    "description": "导入 Postman 后按顺序执行：健康检查 → 未打散 → 打散 → 一次对比。服务需先启动：python D:/PythonProjects/recommender_project/api/rank_service.py",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0 健康检查",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "http://127.0.0.1:8000/api/v1/health", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api", "v1", "health"] }
+      }
+    },
+    {
+      "name": "1 精排-未打散",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"user_id\": 12356,\n  \"top_n\": 10,\n  \"diversify\": false\n}" },
+        "url": { "raw": "http://127.0.0.1:8000/api/v1/rank", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api", "v1", "rank"] },
+        "description": "同一输入的第一种结果：精排原始顺序"
+      }
+    },
+    {
+      "name": "2 精排+打散",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"user_id\": 12356,\n  \"top_n\": 10,\n  \"diversify\": true,\n  \"max_same\": 2,\n  \"window\": 5,\n  \"max_per_window\": 2,\n  \"lambda_div\": 0.7\n}" },
+        "url": { "raw": "http://127.0.0.1:8000/api/v1/rank", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api", "v1", "rank"] },
+        "description": "同一输入的第二种结果：SWD 打散后"
+      }
+    },
+    {
+      "name": "3 一键对比两份结果",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"user_id\": 12356,\n  \"top_n\": 10,\n  \"diversify\": false,\n  \"lambda_div\": 0.7\n}" },
+        "url": { "raw": "http://127.0.0.1:8000/api/v1/rank/compare", "protocol": "http", "host": ["127.0.0.1"], "port": "8000", "path": ["api", "v1", "rank", "compare"] }
+      }
+    }
+  ]
+}

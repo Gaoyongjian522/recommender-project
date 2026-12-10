@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", sans-serif; background: #FFFFFF; padding: 18px 22px; width: 1000px; }
+  .card { border: 1px solid #E0E0E0; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .topbar { display: flex; align-items: center; gap: 10px; background: #F5F7FA;
+            padding: 12px 16px; border-bottom: 1px solid #E0E0E0; }
+  .method { color: #FFF; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 5px; }
+  .url { font-family: Consolas, monospace; font-size: 14px; color: #212121; flex: 1;
+         white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .status { font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 5px; color: #FFF; }
+  .elapsed { font-size: 12px; color: #616161; }
+  .meta { padding: 12px 16px 4px; }
+  .case-id { display: inline-block; font-weight: 700; color: #1565C0; font-size: 14px; margin-right: 8px; }
+  .case-title { font-weight: 700; font-size: 15px; color: #212121; }
+  .expect { font-size: 12px; color: #616161; margin-top: 4px; }
+  .section-title { font-size: 12px; font-weight: 700; color: #616161; letter-spacing: 0.06em;
+                   padding: 12px 16px 6px; }
+  table.hdrs { width: calc(100% - 32px); margin: 0 16px; border-collapse: collapse; font-size: 12px; }
+  table.hdrs td { border: 1px solid #EEEEEE; padding: 4px 10px; }
+  table.hdrs td:first-child { color: #616161; width: 190px; font-family: Consolas, monospace; }
+  table.hdrs td:last-child { font-family: Consolas, monospace; word-break: break-all; }
+  pre.body { margin: 0 16px 14px; background: #FAFBFC; border: 1px solid #EEEEEE; border-radius: 6px;
+             padding: 12px 14px; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+             white-space: pre-wrap; word-break: break-all; color: #37474F; }
+  pre.body .k { color: #1565C0; font-weight: 700; }
+  pre.body .n { color: #C62828; }
+  pre.body .b { color: #6A1B9A; font-weight: 700; }
+  .verdict { display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+             background: #E8F5E9; border-top: 1px solid #E0E0E0; }
+  .verdict .tag { color: #FFF; font-weight: 700; font-size: 13px; padding: 3px 14px; border-radius: 5px;
+                  background: #2E7D32; }
+  .verdict .txt { font-size: 12.5px; color: #37474F; }
+</style></head><body>
+  <div class="card">
+    <div class="topbar">
+      <span class="method" style="background:#2E7D32">POST</span>
+      <span class="url">http://127.0.0.1:5001/api/v1/auth/login</span>
+      <span class="status" style="background:#C62828">HTTP 401</span>
+      <span class="elapsed">233.2 ms</span>
+    </div>
+    <div class="meta">
+      <span class="case-id">T5</span><span class="case-title">登录：密码错误</span>
+      <div class="expect">预期：HTTP 401 且 code=40011（不区分用户名/密码错误，防枚举）</div>
+    </div>
+    <div class="section-title">REQUEST HEADERS</div>
+    <table class="hdrs"></table>
+    <div class="section-title">REQUEST BODY (application/json)</div><pre class="body">{
+  <span class="k">&quot;username&quot;</span>: &quot;dev_tester01&quot;,
+  <span class="k">&quot;enc_key&quot;</span>: &quot;cGbUgAvymIilOwfsuWHvp3LSOxnsvI06Qb39Q4zcqrmtN76laU2byxfY0BRpUBvJ8NDmwZgFkfxzqafaJ1Enu9VjXI5iOou9lBZ2URUZrRUcwjMkGmDufePssackhVvMA4k3NMi7Ufo7HsYJy4BEdx3srJG3XSXGOO3M6eui35VPkfZNcC9hVd436Upxid91I3lkL/ClhdNELh/It89Z2cKT/jBbkiL4xxX2CdTMGVEwKrWNIXGuiI7eb3acJxPwmapH1e3A1pGyEEnlkY/JjTdr68U5UOIuChj2oEB211wFMSaKPovzxoLkufRLVwbv4LtNnsjpRVUXEQn/ZDn5CQ==&quot;,
+  <span class="k">&quot;nonce&quot;</span>: &quot;Uezd0dViDlelx9bL&quot;,
+  <span class="k">&quot;password_cipher&quot;</span>: &quot;8bZv7ClJPDjC99obiLZltcquqrvpwbRrDR3CDXc=&quot;,
+  <span class="k">&quot;key_id&quot;</span>: &quot;rsa-1f27e11a998e&quot;
+}</pre>
+    <div class="section-title">RESPONSE</div>
+    <table class="hdrs"><tr><td>Date</td><td>Mon, 21 Sep 2026 09:48:05 GMT</td></tr><tr><td>Content-Type</td><td>application/json; charset=utf-8</td></tr><tr><td>X-Request-Id</td><td>761fe5a80d7c4a2f</td></tr></table>
+    <div class="section-title">RESPONSE BODY</div>
+    <pre class="body">{
+  <span class="k">&quot;code&quot;</span>: <span class="n">40011</span>,
+  <span class="k">&quot;data&quot;</span>: <span class="b">null</span>,
+  <span class="k">&quot;message&quot;</span>: &quot;用户名或密码错误&quot;,
+  <span class="k">&quot;request_id&quot;</span>: &quot;761fe5a80d7c4a2f&quot;,
+  <span class="k">&quot;server_time&quot;</span>: &quot;2026-09-21T17: <span class="n">48</span>: <span class="n">05</span>+08: <span class="n">00</span>&quot;
+}</pre>
+    <div class="verdict"><span class="tag">PASS</span>
+      <span class="txt">断言：业务码与 HTTP 状态码均符合预期 —— 与预期一致，用例通过</span></div>
+  </div>
+</body></html>

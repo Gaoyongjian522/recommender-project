@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="docx-page-size" content="A4">
+  <title>【推荐系统】04_相似商品（协同过滤）实验报告</title>
+  <style>
+  /* ===== CSS @page 页面模型：正文页脚居中页码，封面无页码 ===== */
+  @page {
+    @bottom-center { content: counter(page); }
+  }
+  @page cover {
+    @bottom-center { content: none; }
+  }
+  section[role="cover"] { page: cover; }
+
+  /* ===== Design Tokens（来源：design-token skill / business-modern 主题） ===== */
+  :root {
+    --fs-title: 28pt;
+    --fs-h1: 20pt;
+    --fs-h2: 13pt;
+    --fs-h3: 10.5pt;
+    --fs-body: 9pt;
+    --fs-small: 8pt;
+    --fs-cover-category: 14pt;
+    --ff-heading: "微软雅黑", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --ff-body: "微软雅黑", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --ff-data: "DIN Next", Arial, sans-serif;
+    --lh-body: 1.6;
+    --lh-title: 1.3;
+    --fw-heading: 600;
+    --fw-bold: 700;
+    --color-primary: #1565C0;
+    --color-secondary: #0288D1;
+    --color-accent: #00897B;
+    --color-text: #212121;
+    --color-muted: #616161;
+    --color-heading: #1A237E;
+    --color-border: #E0E0E0;
+    --color-bg: #FFFFFF;
+    --color-highlight: #F5F7FA;
+    --color-emphasis: #C62828;
+    --spacing-paragraph: 0.75em;
+    --spacing-section: 2.2em;
+    --spacing-block: 1em;
+    --spacing-xl: 2.4em;
+    --spacing-lg: 1.6em;
+    --spacing-md: 0.8em;
+    --spacing-sm: 0.5em;
+    --spacing-xs: 0.35em;
+    --spacing-2xs: 0.2em;
+    --fs-card: 14pt;
+    --ls-eyebrow: 0.08em;
+    --margin-page: 2.5cm;
+    --page-content-width: 15.6cm;
+    --radius-card: 8px;
+    --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+    --summary-border-width: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--ff-body);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    max-width: var(--page-content-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== 封面 ===== */
+  .report-cover {
+    min-height: 24cm;
+    padding: var(--margin-page);
+    background: var(--color-highlight);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .cover-category {
+    font-size: var(--fs-cover-category);
+    font-family: var(--ff-heading);
+    font-weight: var(--fw-bold);
+    color: var(--color-primary);
+    letter-spacing: var(--ls-eyebrow);
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+  }
+  .cover-title {
+    font-size: var(--fs-h1);
+    font-family: var(--ff-heading);
+    font-weight: var(--fw-bold);
+    color: var(--color-heading);
+    line-height: var(--lh-title);
+    margin-bottom: var(--spacing-md);
+    text-align: center;
+  }
+  .cover-subtitle {
+    font-size: var(--fs-h3);
+    color: var(--color-muted);
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+  }
+  .cover-meta { font-size: var(--fs-small); color: var(--color-muted); text-align: center; }
+  .cover-meta p { margin-bottom: var(--spacing-xs); }
+
+  /* ===== 目录 ===== */
+  .doc-toc {
+    padding: var(--spacing-block) 0;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--spacing-section);
+  }
+  .toc-title { font-weight: var(--fw-bold); margin-bottom: var(--spacing-sm); font-size: var(--fs-h3); font-family: var(--ff-heading); }
+  .toc-list, .toc-list ol, .toc-list ul { list-style: none; list-style-type: none; padding-left: var(--spacing-lg); }
+  .toc-list li { margin-bottom: var(--spacing-xs); text-indent: 0; }
+  .toc-list a { color: var(--color-primary); text-decoration: none; }
+
+  /* ===== 执行摘要 ===== */
+  .executive-summary {
+    margin: var(--spacing-section) 0;
+    padding: var(--spacing-block);
+    border-left: var(--summary-border-width) solid var(--color-primary);
+    background: var(--color-highlight);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  }
+  .summary-header { margin-bottom: var(--spacing-block); }
+  .summary-header h2 { font-size: var(--fs-h2); font-family: var(--ff-heading); color: var(--color-heading); }
+  .summary-highlights { margin-bottom: var(--spacing-block); }
+  table.data-cards { width: 100%; border-collapse: separate; border-spacing: 6px 0; }
+  table.data-cards th {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+    vertical-align: middle;
+    font-weight: var(--fw-heading);
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+    box-shadow: var(--shadow-card);
+  }
+  table.data-cards td {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: center;
+    vertical-align: middle;
+    box-shadow: var(--shadow-card);
+  }
+  .card-value { display: block; font-family: var(--ff-data); font-size: var(--fs-card); font-weight: var(--fw-bold); color: var(--color-primary); }
+  .card-label { display: block; font-size: var(--fs-small); color: var(--color-muted); margin-top: var(--spacing-2xs); }
+  .summary-body { color: var(--color-text); }
+
+  /* ===== 正文 ===== */
+  .report-body { padding: var(--spacing-block) 0; }
+  .report-body h2 {
+    font-size: var(--fs-h2);
+    font-family: var(--ff-heading);
+    font-weight: var(--fw-heading);
+    color: var(--color-heading);
+    border-left: 4px solid var(--color-primary);
+    padding-left: var(--spacing-md);
+    margin-top: var(--spacing-section);
+    margin-bottom: var(--spacing-paragraph);
+  }
+  .report-body h3 {
+    font-size: var(--fs-h3);
+    font-family: var(--ff-heading);
+    font-weight: var(--fw-heading);
+    color: var(--color-text);
+    margin-top: var(--spacing-block);
+    margin-bottom: var(--spacing-paragraph);
+  }
+  .report-body p { margin-bottom: var(--spacing-paragraph); text-align: justify; }
+  .report-body ul, .report-body ol { margin: 0 0 var(--spacing-paragraph) var(--spacing-lg); }
+  .report-body li { margin-bottom: var(--spacing-xs); }
+
+  /* ===== 图片 ===== */
+  .report-body .figure-block {
+    margin: var(--spacing-block) 0;
+    text-align: center;
+  }
+  .report-body .figure-block img { max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+  .report-body .figure-block.flow img { border: none; }
+  .report-body .figcaption {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-block);
+    text-align: center;
+  }
+  .report-body .table-caption {
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+    font-weight: var(--fw-bold);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-xs);
+    text-align: center;
+  }
+
+  /* ===== 表格 ===== */
+  table.data-table { width: 100%; border-collapse: collapse; margin: var(--spacing-block) 0; }
+  table.data-table caption { font-size: var(--fs-small); color: var(--color-muted); margin-bottom: var(--spacing-sm); caption-side: top; text-align: center; }
+  table.data-table th {
+    background: var(--color-highlight);
+    color: var(--color-heading);
+    font-weight: var(--fw-heading);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--color-border);
+    text-align: center;
+  }
+  table.data-table td { padding: var(--spacing-sm) var(--spacing-md); border: 1px solid var(--color-border); text-align: center; }
+
+  /* 重点数据强调 */
+  .data-emphasis { color: var(--color-emphasis); font-weight: var(--fw-bold); }
+  .data-hl { color: var(--color-primary); font-weight: var(--fw-bold); }
+  </style>
+</head>
+<body>
+  <!-- ================= 封面 ================= -->
+  <section role="cover" class="report-cover">
+    <p class="cover-category">推荐系统 · 课程作业报告</p>
+    <h1 class="cover-title">04 相似商品<br>（协同过滤）实验报告</h1>
+    <p class="cover-subtitle">基于 Online Retail 电商数据集的 UserCF 与 ItemCF 实证分析</p>
+    <div class="cover-meta">
+      <p>数据集：Online Retail（清洗后 397,884 条交易 · 4,338 名用户 · 3,665 种商品）</p>
+      <p>技术栈：Python · pandas · scipy · scikit-learn · Flask</p>
+      <p>日期：2026 年 9 月 21 日</p>
+    </div>
+  </section>
+
+  <!-- ================= 正文 ================= -->
+  <section role="body" class="report-body" data-page-restart="1">
+    <nav class="doc-toc" aria-label="文档目录">
+      <p class="toc-title">目录</p>
+      <ol class="toc-list">
+        <li><a href="#section-1">一、详情页相似商品流程图</a></li>
+        <li><a href="#section-2">二、系统实现与网页展示</a></li>
+        <li><a href="#section-3">三、相似用户分析（问题 a）</a></li>
+        <li><a href="#section-4">四、相似商品分析（问题 b）</a></li>
+        <li><a href="#section-5">五、结论</a></li>
+      </ol>
+    </nav>
+
+    <div class="executive-summary">
+      <div class="summary-header">
+        <h2>执行摘要</h2>
+      </div>
+      <div class="summary-highlights">
+        <table class="data-cards">
+          <thead>
+            <tr>
+              <th>清洗后交易记录</th>
+              <th>交互矩阵密度</th>
+              <th>相似用户平均共同购买</th>
+              <th>同类目聚集率（惩罚前后）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="card-value">397,884</span></td>
+              <td><span class="card-value">1.68%</span></td>
+              <td><span class="card-value">20.4 种</span></td>
+              <td><span class="card-value">48.2%→24.3%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="summary-body">
+        <p>本实验在真实电商交易数据上实现了 UserCF 与 ItemCF 双通道协同过滤，并落地为 Flask 可交互系统。分析表明：相似用户的共性是"类目聚集但绝对相似度不高"（平均 0.262），适合人群运营而非商品位推荐；相似商品的共性是"同系列高共现"（相似度普遍 0.8 以上），天然可解释；流行度惩罚可抑制热门垄断但需与最低共现阈值配合。综合可解释性、稳定性与冷启动三方面，详情页相似商品场景采用 ItemCF 是更优的工程选择。</p>
+      </div>
+    </div>
+
+    <main>
+      <!-- ============ 一 ============ -->
+      <h2 id="section-1">一、详情页相似商品流程图</h2>
+      <p>用户打开任一商品详情页时，系统以当前商品为查询目标，按以下流程生成"相似商品"栏目：</p>
+      <p class="figure-block flow"><img src="images/00_流程图.png" alt="详情页相似商品推荐流程图"></p>
+      <p class="figcaption">图 1　详情页相似商品推荐流程（ItemCF）</p>
+      <p>流程说明：用户-商品二值交互矩阵是离线预计算的核心数据结构；余弦相似度衡量"两个商品被同一批用户共同购买"的程度；流行度惩罚项 log(1+C(i,j)) 用于抑制"热门组合垄断推荐位"的头部效应；Top-N 截取与业务过滤后，结果渲染进详情页。相似度矩阵在服务启动时一次性加载，线上查询为内存查表，响应为毫秒级。</p>
+
+      <!-- ============ 二 ============ -->
+      <h2 id="section-2">二、系统实现与网页展示</h2>
+      <p>本实验将推荐算法落地为可交互的 Web 系统（Flask），并从样本中选取 3 个典型用户与 3 个典型商品（覆盖家居装饰、厨房用品、生活用品三个类目）作为分析对象。</p>
+
+      <h3>2.1 系统首页</h3>
+      <p class="figure-block"><img src="images/01_首页.png" alt="系统首页"></p>
+      <p class="figcaption">图 2　系统首页：样本用户与样本商品入口</p>
+
+      <h3>2.2 用户详情页与相似用户</h3>
+      <p>以用户 16272 为例：该用户购买 25 种商品、1 笔订单、累计消费 £412，类目偏好集中在购物袋与装饰品。系统给出 Top-8 相似用户（相似度 0.443～0.600），每位相似用户均附"共同购买商品"明细。</p>
+      <p class="figure-block"><img src="images/02_用户详情_16272.png" alt="用户 16272 详情页"></p>
+      <p class="figcaption">图 3　用户 16272 详情页：画像与相似用户（共同购买明细聚焦购物袋类目）</p>
+      <p>用户 14288（购买 16 种商品）与用户 12732（购买 12 种商品）的详情页如下，结构与上图一致：</p>
+      <p class="figure-block"><img src="images/03_用户详情_14288.png" alt="用户 14288 详情页"></p>
+      <p class="figcaption">图 4　用户 14288 详情页</p>
+      <p class="figure-block"><img src="images/04_用户详情_12732.png" alt="用户 12732 详情页"></p>
+      <p class="figcaption">图 5　用户 12732 详情页</p>
+
+      <h3>2.3 商品详情页与相似商品</h3>
+      <p>商品详情页同时展示"基础余弦版"与"流行度惩罚优化版"两列相似商品，便于对照分析。</p>
+      <p>商品 22679（法国蓝色金属门牌 4，家居装饰，54 人购买）：基础版 Top-8 相似商品<span class="data-hl">全部为"法国金属门牌"系列</span>（相似度 0.832～0.925），共同购买人数 41～50，说明同系列商品几乎总被成套采购。</p>
+      <p class="figure-block"><img src="images/05_商品详情_22679.png" alt="商品 22679 详情页"></p>
+      <p class="figcaption">图 6　商品 22679 详情页：相似商品全部聚集于门牌系列</p>
+      <p>商品 23174（摄政风格绿色糖碗，厨房用品，190 人购买）：基础版 Top-8 为摄政风格奶壶、茶壶、茶杯等同系列餐具（相似度 0.491～0.844）；惩罚版相似度整体压低至 0.105～0.165，且后段出现水晶耳环等跨类目冷门商品。</p>
+      <p class="figure-block"><img src="images/06_商品详情_23174.png" alt="商品 23174 详情页"></p>
+      <p class="figcaption">图 7　商品 23174 详情页：摄政风格餐具聚集与惩罚版多样性对照</p>
+      <p>商品 22916（百里香草药标记牌，生活用品，130 人购买）：Top-5 相似商品均为同系列标记牌（迷迭香、欧芹、薄荷等，相似度 0.912～0.962），第 6 位之后才出现跨类目商品（相似度骤降至 0.222）。</p>
+      <p class="figure-block"><img src="images/07_商品详情_22916.png" alt="商品 22916 详情页"></p>
+      <p class="figcaption">图 8　商品 22916 详情页：草药标记牌系列高度聚集</p>
+
+      <!-- ============ 三 ============ -->
+      <h2 id="section-3">三、相似用户分析（问题 a）</h2>
+      <p>本节回答问题 a：结合 1,500 对相似用户关系的统计结果与三个样本用户的页面证据，分析相似用户的特点、共性与成因，并讨论优化方向与 UserCF 在电商场景的适用性。</p>
+
+      <h3>3.1 相似用户有什么特点？有没有共性？为什么？</h3>
+      <p><strong>特点。</strong>为避免选择性偏差，对 300 名活跃用户（购买不少于 5 种商品）各取 Top-5 相似用户，共得到 1,500 对用户关系，统计如下：</p>
+      <p class="table-caption">表 1　UserCF 相似用户对统计（n = 1,500）</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>统计指标</th><th>数值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>平均相似度</td><td><span class="data-hl">0.262</span>（P25 = 0.211，P75 = 0.294）</td></tr>
+          <tr><td>平均共同购买商品数</td><td>20.4 种（P75 = 21 种）</td></tr>
+          <tr><td>平均 Jaccard 重合率</td><td>12.7%</td></tr>
+        </tbody>
+      </table>
+      <p>相似度的绝对值不高（0.26 左右），但共同购买的绝对数量大（平均 <span class="data-emphasis">20 余种商品</span>）。这是因为电商交互矩阵极其稀疏（本数据密度仅 1.68%），两位用户能重叠 20 余种商品，本身已经是强信号。</p>
+      <p><strong>共性。</strong>明显存在。以样本用户 16272 为例，其 8 个相似用户与它的共同购买商品高度聚焦——玩具大号袋、大号袋装林地动物、女孩蜜蜂手提袋、复古点购物袋等几乎全部落在"购物袋"类目，即相似用户共享同一类目偏好。其余两个样本用户的相似邻居也呈现同样的"类目聚集"模式。</p>
+      <p><strong>为什么。</strong>其一，协同过滤的假设成立——共同购买行为揭示偏好，类目聚焦的用户自然互为高相似邻居；其二，本数据集是礼品与杂货批发场景，客户以零售商、批发商为主，采购目标高度类目化（进货式采购），因此行为模式清晰、相似关系质量高。</p>
+
+      <h3>3.2 有优化的地方吗？怎么优化？</h3>
+      <ul>
+        <li><strong>相似度阈值截断</strong>：1,500 对样本中相似度分布仍有长尾，低于阈值（如 0.15）的邻居推荐噪声大，应设最低准入线；</li>
+        <li><strong>活跃用户惩罚</strong>：大买家（批发大户）与谁都相似，可借鉴 ItemCF 的思路对活跃用户按 log(1+购买商品数) 降权，避免其主导邻居关系；</li>
+        <li><strong>时间衰减</strong>：一年前的购买对当前偏好的代表性下降，可按 exp(−Δt/τ) 对交互加权；</li>
+        <li><strong>冷启动兜底</strong>：新用户无行为时 UserCF 完全失效，需回退到热门推荐或注册类目选择；</li>
+        <li><strong>相似度指标选择</strong>：Jaccard 对二值行为更敏感，可与余弦对比选优，并对 Top-K 邻居做类目多样性约束。</li>
+      </ul>
+
+      <h3>3.3 基于用户相似在电商场景是否合理？</h3>
+      <p><strong>部分合理，但不宜作为电商主推荐。</strong>合理的一面：UserCF 能刻画"人群画像"，推荐结果带有发现性（同类人群购买而你未买过的商品），在客户分群明显的批发/会员场景有运营价值。不合理的一面：其一，用户数远大于商品数（本数据 4,338 对 3,665 尚不明显，真实电商是亿级用户），用户相似度矩阵 O(U²) 的计算与存储成本难以承受；其二，新用户冷启动无解，而电商新用户源源不断；其三，用户兴趣随时间漂移，相似度矩阵需要频繁重算；其四，推荐结果对用户而言可解释性弱（"相似用户买过"不如"你买过 X"直接）。因此工业实践中 UserCF 更多用于人群圈选与营销，商品推荐主链路通常交给 ItemCF 或向量召回。</p>
+
+      <!-- ============ 四 ============ -->
+      <h2 id="section-4">四、相似商品分析（问题 b）</h2>
+      <p>本节回答问题 b：结合 3,400 个商品的 Top-5 相似商品统计与三个样本商品的页面证据，分析相似商品的特点、共性与成因，量化验证流行度惩罚优化，并论证 ItemCF 是否在详情页场景优于 UserCF。</p>
+
+      <h3>4.1 相似商品有什么特点？有没有共性？为什么？</h3>
+      <p><strong>特点。</strong>与用户相似度普遍偏低（0.26）形成鲜明对比，商品相似度普遍很高——对全部 3,400 个可评估商品取 Top-5 相似商品统计，平均同类目聚集率 <span class="data-hl">48.2%</span>；典型样本中相似度动辄 0.8～0.96（22916 的 Top-5 全部不低于 0.912）。</p>
+      <p><strong>共性。</strong>非常强。三个样本商品呈现同一规律：相似商品几乎全是同系列或同类目商品——门牌商品 22679 的 Top-8 全是"法国金属门牌"系列；标记牌商品 22916 的 Top-5 全是"草药标记牌"系列；糖碗 23174 的 Top-8 全是摄政风格餐具。</p>
+      <p><strong>为什么。</strong>同系列商品功能相同、只在颜色或规格上分化，目标客户一致，因此"购买人群重合度"天然极高；批发客户成套进货（如一次买齐 6 种草药标记牌）进一步强化了这种共现。这说明 ItemCF 在该数据上捕捉到的正是"成套商品"这一真实的商业规律，推荐结果天然可解释。</p>
+
+      <h3>4.2 有优化的地方吗？怎么优化？</h3>
+      <p>本实验实现并量化验证了最重要的一项优化——<strong>流行度惩罚</strong>：</p>
+      <p class="table-caption">表 2　流行度惩罚优化前后对比</p>
+      <table class="data-table">
+        <thead>
+          <tr><th>方案</th><th>相似度公式</th><th>Top-5 同类目聚集率</th><th>热门商品 22423 的 Top-1 相似度</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>基础余弦版</td><td>w = C(i,j) / √(|N(i)|·|N(j)|)</td><td>48.2%</td><td>0.526</td></tr>
+          <tr><td>流行度惩罚版</td><td>w' = w / log(1+C(i,j))</td><td>24.3%</td><td>0.091</td></tr>
+        </tbody>
+      </table>
+      <p>惩罚版将高共现次数（热门组合）按对数降权，效果是双面的：一方面打破热门商品对推荐位的垄断、显著提升推荐多样性（同类目率下降 <span class="data-emphasis">24 个百分点</span>即多样性的提升）；另一方面它也把"绿色钻石水晶耳环"这类仅 1 人购买的冷门商品推入榜单（见 23174 惩罚版第 6～8 位），引入噪声。由此得出两点工程结论：<strong>其一，惩罚因子应配合最低共现人数阈值（如 C(i,j) ≥ 5）使用</strong>，先过滤统计不可靠的长尾对再做多样性调整；<strong>其二，热门惩罚并非全量开启</strong>，对长尾商品可关闭惩罚以保住准确率。</p>
+      <p>其余可选优化还包括：同系列商品去重（同系列占满 Top-N 时展示价值下降，可限制同系列最多出现 2 个）、引入类目权重、按商品生命周期做时间衰减、以及用商品文本向量（中文名/类目）做内容召回与共现召回融合，解决新上架商品无共现数据的冷启动问题。</p>
+
+      <h3>4.3 基于物品相似会不会比基于用户相似推荐更好？</h3>
+      <p><strong>会。详情页相似商品场景下 ItemCF 优于 UserCF，理由有四：</strong></p>
+      <ol>
+        <li><strong>可解释性强</strong>：ItemCF 的推荐理由是"与你正在看的商品被同一批人购买"，与详情页的浏览语境天然契合；UserCF 的"相似用户买过"无法在商品详情页给出直接理由。</li>
+        <li><strong>稳定性好、成本低</strong>：商品集合及其共现关系远比用户兴趣稳定，相似度矩阵可以低频离线重算；用户兴趣漂移快，UserCF 矩阵衰减更快、维护成本高。</li>
+        <li><strong>冷启动友好</strong>：新用户只要一有浏览/购买，ItemCF 立即可用（以他看的商品查相似商品）；而 UserCF 对新用户完全失效。电商流量中新用户占比高，这一点是决定性的。</li>
+        <li><strong>与本数据的实证吻合</strong>：本实验中商品相似度（0.8 以上）远高于用户相似度（0.26）、且呈现清晰的同系列聚集规律，ItemCF 的信噪比天然更高。</li>
+      </ol>
+      <p>需要补充的公平性说明：UserCF 并非没有价值——它在"首页猜你喜欢、人群化选品"等场景有 ItemCF 不具备的发现性与个性化广度。工业界的成熟结论（以亚马逊 item-to-item 为代表）正是：<strong>详情页等商品维度的推荐用 ItemCF，人群维度的运营与发现用 UserCF 或混合方案</strong>，两者互补而非替代。</p>
+
+      <!-- ============ 五 ============ -->
+      <h2 id="section-5">五、结论</h2>
+      <p>本实验在清洗后的 39.8 万条真实电商交易上实现了 UserCF 与 ItemCF 双通道协同过滤，并以 Flask 系统呈现了用户/商品详情页的相似推荐。核心发现：相似用户的共性是"类目聚集但绝对相似度不高"，适合人群运营而非商品位推荐；相似商品的共性是"同系列高共现"，相似度高、可解释性强；流行度惩罚能有效抑制热门垄断但需与共现阈值配合使用。综合可解释性、稳定性与冷启动三方面，详情页相似商品场景采用 ItemCF（含热门惩罚）是更优的工程选择。</p>
+    </main>
+
+    <div class="appendix">
+      <p style="font-size: var(--fs-small); color: var(--color-muted);">附注：全部统计数字均来自本机真实计算结果（模型缓存 model/cf_results.pkl 与统计文件 model/analysis_stats.json）；网页截图取自本地运行的 Flask 系统。</p>
+    </div>
+  </section>
+</body>
+</html>
